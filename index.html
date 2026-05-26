@@ -1,0 +1,4591 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Hicks Bar-B-Q: Pit barbecue on Highway 43, Northport, Alabama. Hand-chopped pork daily. Family-run since 1975.">
+  <title>Hicks Bar-B-Q: Pit Bar-B-Q · Northport, AL · Est. 1975</title>
+
+  <!-- Fonts: Zilla Slab (display) · Yellowtail (script accent) · Hanken Grotesk (body) -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Zilla+Slab:ital,wght@0,300;0,400;0,500;0,600;0,700;1,300;1,400&family=Hanken+Grotesk:ital,wght@0,300;0,400;0,500;0,600;1,300&family=Yellowtail&display=swap" rel="stylesheet">
+
+  <!-- Preload LCP image -->
+  <link rel="preload" as="image" href="assets/hero.jpg">
+
+  <!-- Social / PWA meta -->
+  <meta name="theme-color" content="#14110f">
+  <meta property="og:title" content="Hicks Bar-B-Q: Pit Bar-B-Q · Northport, AL">
+  <meta property="og:description" content="Family-run pit barbecue on Highway 43 since 1975. Hand-chopped pork daily. Northport, Alabama.">
+  <meta property="og:type" content="restaurant">
+
+  <style>
+    /* ================================================================
+       RESET
+    ================================================================ */
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+    img { display: block; max-width: 100%; height: auto; }
+    a { color: inherit; text-decoration: none; }
+    button { cursor: pointer; border: none; background: none; font: inherit; color: inherit; }
+    ul, ol { list-style: none; }
+    h1, h2, h3, h4 { font-weight: inherit; }
+
+    /* ================================================================
+       SKIP LINK
+    ================================================================ */
+    .skip-link {
+      position: absolute;
+      left: -9999px;
+      top: auto;
+      width: 1px;
+      height: 1px;
+      overflow: hidden;
+      clip: rect(0 0 0 0);
+      clip-path: inset(50%);
+      white-space: nowrap;
+      border: 0;
+      padding: 0;
+      margin: 0;
+      background: transparent;
+      color: transparent;
+      z-index: 10001;
+    }
+    .skip-link:focus {
+      position: fixed;
+      left: 1rem;
+      top: 1rem;
+      width: auto;
+      height: auto;
+      overflow: visible;
+      clip: auto;
+      clip-path: none;
+      padding: 0.6rem 1.25rem;
+      background: var(--ember);
+      color: var(--bone);
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      letter-spacing: 0.04em;
+      border-radius: 2px;
+      white-space: nowrap;
+    }
+
+    /* ================================================================
+       FOCUS STYLES
+    ================================================================ */
+    /* Suppress browser default; supply our own on keyboard nav */
+    :focus { outline: none; }
+
+    :focus-visible {
+      outline: 2px solid var(--ember);
+      outline-offset: 3px;
+      box-shadow: 0 0 0 5px rgba(215, 84, 42, 0.18);
+    }
+
+    /* Inputs already show border-color: var(--ember) on focus;
+       suppress the extra ring so it doesn't double up */
+    .form-input:focus-visible,
+    .form-select:focus-visible {
+      outline: none;
+      box-shadow: none;
+    }
+
+    /* ================================================================
+       REDUCED MOTION
+    ================================================================ */
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after {
+        animation-duration:       0.01ms !important;
+        animation-iteration-count: 1     !important;
+        transition-duration:      0.01ms !important;
+        scroll-behavior:          auto   !important;
+      }
+
+      /* Ensure animated-in elements are visible */
+      .hero__hicks,
+      .hero__bbq-box,
+      .hero__location,
+      .hero__tagline,
+      .hero__ctas,
+      .hero__scroll        { animation: none; opacity: 1; transform: none; }
+
+      .story__photo-col,
+      .story__text-col     { opacity: 1; transform: none; transition: none; }
+
+      .modal,
+      .modal-overlay       { transition: none; }
+    }
+
+    /* ================================================================
+       BRAND TOKENS
+    ================================================================ */
+    :root {
+      /* Color palette */
+      --char:     #14110f;    /* Primary background: near-black warm charcoal */
+      --coal:     #1e1916;    /* Section surface */
+      --smoke:    #29221d;    /* Raised surface, cards */
+      --bone:     #f1e6d2;    /* Primary text: warm cream */
+      --bone-dim: #a7977f;    /* Muted / secondary text */
+      --ember:    #d7542a;    /* Primary accent: CTAs, glow, highlights */
+      --brick:    #b53024;    /* Heritage red: logo & heritage marks */
+      --gold:     #d99f3e;    /* Tertiary accent: use sparingly */
+      --line:     rgba(241, 230, 210, 0.10); /* Hairline borders */
+
+      /* Typography */
+      --font-display: 'Zilla Slab', Georgia, serif;
+      --font-script:  'Yellowtail', cursive;
+      --font-body:    'Hanken Grotesk', system-ui, sans-serif;
+
+      /* Layout */
+      --nav-h:   72px;
+      --max-w:   1320px;
+      --gutter:  clamp(1.25rem, 5vw, 4rem);
+    }
+
+    /* ================================================================
+       BASE
+    ================================================================ */
+    body {
+      background: var(--char);
+      color: var(--bone);
+      font-family: var(--font-body);
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-x: hidden;
+      -webkit-font-smoothing: antialiased;
+      -moz-osx-font-smoothing: grayscale;
+    }
+
+    /* Film grain overlay */
+    body::after {
+      content: '';
+      position: fixed;
+      inset: 0;
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='250' height='250'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.85' numOctaves='4' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='250' height='250' filter='url(%23n)'/%3E%3C/svg%3E");
+      opacity: 0.04;
+      pointer-events: none;
+      z-index: 7500; /* below .nav (8000) so the bar is not washed out */
+    }
+
+    /* ================================================================
+       LAYOUT
+    ================================================================ */
+    .container {
+      width: 100%;
+      max-width: var(--max-w);
+      margin-inline: auto;
+      padding-inline: var(--gutter);
+    }
+
+    /* ================================================================
+       TYPOGRAPHY UTILITIES
+    ================================================================ */
+    .t-script  { font-family: var(--font-script); }
+    .t-display { font-family: var(--font-display); }
+    .t-dim     { color: var(--bone-dim); }
+    .t-ember   { color: var(--ember); }
+    .t-gold    { color: var(--gold); }
+    .t-upper   { text-transform: uppercase; letter-spacing: 0.15em; }
+
+    /* ================================================================
+       SHARED BUTTON STYLES
+    ================================================================ */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 0.5em;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      border-radius: 2px;
+      transition: background 0.2s, color 0.2s, transform 0.15s, border-color 0.2s;
+      white-space: nowrap;
+      padding: 0.65rem 1.5rem;
+    }
+
+    .btn-ember {
+      background: var(--ember);
+      color: var(--bone);
+    }
+    .btn-ember:hover {
+      background: #c44a22;
+      transform: translateY(-1px);
+    }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--bone);
+      border: 1px solid rgba(241, 230, 210, 0.35);
+    }
+    .btn-ghost:hover {
+      border-color: var(--bone);
+      transform: translateY(-1px);
+    }
+
+    /* ================================================================
+       NAV
+    ================================================================ */
+    .nav {
+      position: fixed;
+      top: 0; left: 0; right: 0;
+      z-index: 8000;
+      height: var(--nav-h);
+      display: flex;
+      align-items: center;
+      overflow: visible;
+      transition:
+        background  0.4s ease,
+        backdrop-filter 0.4s ease,
+        -webkit-backdrop-filter 0.4s ease,
+        border-color 0.4s ease;
+      border-bottom: 1px solid transparent;
+    }
+
+    .nav.scrolled {
+      background: rgba(20, 17, 15, 0.88);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border-bottom-color: var(--line);
+    }
+
+    .nav__inner {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      width: 100%;
+      gap: 2rem;
+    }
+
+    /* ── Logo ── */
+    .nav__logo {
+      display: flex;
+      align-items: center;
+      gap: 0.65rem;
+      flex-shrink: 0;
+      text-decoration: none;
+    }
+
+    .nav__badge {
+      width: 40px;
+      height: 40px;
+      flex-shrink: 0;
+    }
+
+    .nav__wordmark {
+      display: flex;
+      flex-direction: column;
+      line-height: 1;
+      gap: 2px;
+    }
+
+    .nav__wordmark-hicks {
+      font-family: var(--font-script);
+      font-size: 1.35rem;
+      color: var(--bone);
+      line-height: 1;
+    }
+
+    .nav__wordmark-bbq {
+      font-family: var(--font-display);
+      font-size: 0.52rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--bone-dim);
+      padding-left: 1px;
+    }
+
+    /* ── Desktop links ── */
+    .nav__links {
+      display: flex;
+      align-items: center;
+      gap: 2.25rem;
+      flex: 1;
+      justify-content: center;
+    }
+
+    .nav__links a {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bone-dim);
+      transition: color 0.2s;
+      position: relative;
+    }
+
+    .nav__links a::after {
+      content: '';
+      position: absolute;
+      bottom: -3px;
+      left: 0; right: 100%;
+      height: 1px;
+      background: var(--ember);
+      transition: right 0.25s ease;
+    }
+
+    .nav__links a:hover { color: var(--bone); }
+    .nav__links a:hover::after { right: 0; }
+
+    /* ── Desktop CTA ── */
+    .nav__cta .btn { padding: 0.5rem 1.2rem; }
+
+    /* ── Mobile hamburger ── */
+    .nav__hamburger {
+      display: none;
+      flex-direction: column;
+      justify-content: center;
+      gap: 5.5px;
+      width: 40px;
+      height: 40px;
+      padding: 6px;
+      flex-shrink: 0;
+    }
+
+    .nav__hamburger span {
+      display: block;
+      height: 1px;
+      background: var(--bone);
+      border-radius: 1px;
+      transition: transform 0.28s cubic-bezier(0.4, 0, 0.2, 1),
+                  opacity  0.28s cubic-bezier(0.4, 0, 0.2, 1);
+      transform-origin: center;
+    }
+
+    .nav__hamburger[aria-expanded="true"] span:nth-child(1) {
+      transform: translateY(6.5px) rotate(45deg);
+    }
+    .nav__hamburger[aria-expanded="true"] span:nth-child(2) {
+      opacity: 0;
+      transform: scaleX(0);
+    }
+    .nav__hamburger[aria-expanded="true"] span:nth-child(3) {
+      transform: translateY(-6.5px) rotate(-45deg);
+    }
+
+    /* ── Mobile menu panel ── */
+    .nav__mobile {
+      position: fixed;
+      top: var(--nav-h);
+      left: 0; right: 0;
+      background: rgba(20, 17, 15, 0.97);
+      backdrop-filter: blur(18px);
+      -webkit-backdrop-filter: blur(18px);
+      border-bottom: 1px solid var(--line);
+      padding: 2rem var(--gutter) 2.5rem;
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      overflow: hidden;
+      /* -105% left the bottom of .nav__mobile-cta peeking above the viewport */
+      transform: translateY(calc(-100% - var(--nav-h)));
+      visibility: hidden;
+      pointer-events: none;
+      transition:
+        transform  0.32s cubic-bezier(0.4, 0, 0.2, 1),
+        visibility 0s linear 0.32s;
+      z-index: 7999;
+    }
+
+    .nav__mobile.open {
+      transform: translateY(0);
+      visibility: visible;
+      pointer-events: auto;
+      transition:
+        transform  0.32s cubic-bezier(0.4, 0, 0.2, 1),
+        visibility 0s;
+    }
+
+    .nav__mobile-link {
+      font-family: var(--font-display);
+      font-size: 1.65rem;
+      font-weight: 500;
+      color: var(--bone);
+      padding: 1.1rem 0;
+      border-bottom: 1px solid var(--line);
+      transition: color 0.2s, padding-left 0.2s;
+    }
+
+    .nav__mobile-link:hover {
+      color: var(--ember);
+      padding-left: 0.5rem;
+    }
+
+    .nav__mobile-cta {
+      margin-top: 2rem;
+      align-self: flex-start;
+    }
+
+    /* ================================================================
+       RESPONSIVE: Mobile
+    ================================================================ */
+    @media (max-width: 768px) {
+      .nav__links,
+      .nav__cta { display: none; }
+      .nav__hamburger { display: flex; }
+    }
+
+    /* ================================================================
+       HERO
+    ================================================================ */
+    .hero {
+      position: relative;
+      min-height: 100svh;
+      min-height: 100vh; /* fallback */
+      display: flex;
+      flex-direction: column;
+      justify-content: flex-end;
+      overflow: hidden;
+    }
+
+    /* ── Photo layer ── */
+    .hero__photo {
+      position: absolute;
+      inset: 0;
+      z-index: 0;
+    }
+
+    .hero__photo img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 48%; /* fire glows at bottom, meat visible across center */
+      animation: heroZoom 14s ease-out forwards;
+    }
+
+    /* Gradient protecting text legibility */
+    .hero__gradient {
+      position: absolute;
+      inset: 0;
+      z-index: 1;
+      background:
+        linear-gradient(to top,
+          rgba(20, 17, 15, 0.97) 0%,
+          rgba(20, 17, 15, 0.75) 20%,
+          rgba(20, 17, 15, 0.28) 42%,
+          rgba(20, 17, 15, 0.06) 62%,
+          transparent 100%
+        ),
+        linear-gradient(to bottom,
+          rgba(20, 17, 15, 0.5) 0%,
+          transparent 16%
+        );
+    }
+
+    /* ── Content ── */
+    .hero__content {
+      position: relative;
+      z-index: 2;
+      width: 100%;
+      padding-bottom: clamp(3.5rem, 9vh, 6.5rem);
+      text-align: center;
+    }
+
+    /* Wordmark */
+    .hero__wordmark {
+      display: inline-flex;
+      flex-direction: column;
+      align-items: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .hero__hicks {
+      font-family: var(--font-script);
+      font-size: clamp(4.5rem, 14vw, 10.5rem);
+      color: var(--bone);
+      line-height: 0.85;
+      text-shadow:
+        0 0 80px rgba(215, 84, 42, 0.22),
+        0 4px 40px rgba(0, 0, 0, 0.6);
+      animation: heroReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.15s both;
+    }
+
+    .hero__bbq-box {
+      display: inline-block;
+      font-family: var(--font-display);
+      font-size: clamp(0.68rem, 2vw, 1.15rem);
+      font-weight: 700;
+      letter-spacing: 0.5em;
+      text-transform: uppercase;
+      color: var(--bone);
+      border: 1px solid rgba(241, 230, 210, 0.5);
+      padding: 0.5em 1.6em 0.5em 2.1em; /* extra right for letter-spacing */
+      margin-top: 0.2rem;
+      animation: heroReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.35s both;
+    }
+
+    /* Location / dateline */
+    .hero__location {
+      font-family: var(--font-body);
+      font-size: clamp(0.58rem, 1.3vw, 0.7rem);
+      font-weight: 400;
+      letter-spacing: 0.28em;
+      text-transform: uppercase;
+      color: rgba(241, 230, 210, 0.72);
+      margin-bottom: 1.6rem;
+      animation: heroReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.52s both;
+    }
+
+    /* Tagline */
+    .hero__tagline {
+      font-family: var(--font-display);
+      font-size: clamp(1.05rem, 2.8vw, 1.45rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--bone);
+      opacity: 0.88;
+      margin-bottom: 2.75rem;
+      animation: heroReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.68s both;
+    }
+
+    /* CTAs */
+    .hero__ctas {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      flex-wrap: wrap;
+      animation: heroReveal 1.1s cubic-bezier(0.22, 1, 0.36, 1) 0.82s both;
+    }
+
+    .hero__ctas .btn { padding: 0.85rem 2.1rem; font-size: 0.72rem; }
+
+    /* Scroll indicator */
+    .hero__scroll {
+      position: absolute;
+      bottom: 2.25rem;
+      left: 50%;
+      transform: translateX(-50%);
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      animation: heroReveal 1s ease 1.2s both;
+    }
+
+    .hero__scroll-line {
+      width: 1px;
+      height: 40px;
+      background: linear-gradient(to bottom, transparent, rgba(167, 151, 127, 0.6));
+      animation: scrollPulse 2.4s ease-in-out 1.8s infinite;
+    }
+
+    @keyframes scrollPulse {
+      0%, 100% { opacity: 0.25; transform: scaleY(1);    }
+      50%       { opacity: 0.65; transform: scaleY(1.12); }
+    }
+
+    /* ── Shared reveal animation ── */
+    @keyframes heroReveal {
+      from { opacity: 0; transform: translateY(24px); }
+      to   { opacity: 1; transform: translateY(0);    }
+    }
+
+    @keyframes heroZoom {
+      from { transform: scale(1.08); }
+      to   { transform: scale(1.00); }
+    }
+
+    /* ── Hero responsive ── */
+    @media (max-width: 640px) {
+      .hero {
+        justify-content: center;
+      }
+
+      .hero__content {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+        padding-bottom: 0;
+      }
+
+      .hero__content .container {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        min-height: calc(100svh - var(--nav-h));
+      }
+
+      .hero__wordmark {
+        margin-bottom: 1.25rem;
+      }
+
+      .hero__hicks {
+        font-size: clamp(5.75rem, 24vw, 8.75rem);
+      }
+
+      .hero__bbq-box {
+        font-size: clamp(0.82rem, 3.4vw, 1rem);
+        padding: 0.55em 1.5em 0.55em 2em;
+      }
+
+      .hero__ctas { flex-direction: column; align-items: center; }
+      .hero__ctas .btn { width: 100%; max-width: 260px; }
+      .hero__scroll { display: none; }
+    }
+
+    /* ================================================================
+       STORY: "SINCE 1975"
+    ================================================================ */
+    .story {
+      background: var(--char);
+      padding: clamp(5rem, 11vh, 9rem) 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .story__grid {
+      display: grid;
+      grid-template-columns: 54fr 46fr;
+      gap: clamp(3rem, 7vw, 7rem);
+      align-items: center;
+    }
+
+    /* ── Photo column ── */
+    .story__photo-col {
+      position: relative;
+    }
+
+    .story__photo-wrap {
+      position: relative;
+      aspect-ratio: 4 / 5;
+      overflow: hidden;
+    }
+
+    /* Real photo: swap in when client supplies asset */
+    .story__photo-wrap img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 15%; /* sign fills frame: keep top of sign visible */
+    }
+
+    /* Ember badge stamped on corner of photo */
+    .story__year-stamp {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      background: var(--ember);
+      padding: 0.55rem 1.1rem;
+      font-family: var(--font-display);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--bone);
+      line-height: 1.4;
+    }
+
+    /* ── Text column ── */
+    .story__text-col {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .story__eyebrow {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      font-family: var(--font-body);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ember);
+      margin-bottom: 1.4rem;
+    }
+
+    .story__eyebrow-line {
+      flex-shrink: 0;
+      width: 2rem;
+      height: 1px;
+      background: rgba(215, 84, 42, 0.45);
+    }
+
+    .story__headline {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3.2vw, 2.5rem);
+      font-weight: 600;
+      line-height: 1.2;
+      color: var(--bone);
+      margin-bottom: 1.75rem;
+    }
+
+    .story__body {
+      font-family: var(--font-body);
+      font-size: clamp(0.88rem, 1.4vw, 0.98rem);
+      font-weight: 300;
+      line-height: 1.85;
+      color: var(--bone-dim);
+      display: flex;
+      flex-direction: column;
+      gap: 1rem;
+      margin-bottom: 2.75rem;
+    }
+
+    .story__body em {
+      color: var(--bone);
+      font-style: normal;
+      font-weight: 400;
+    }
+
+    /* Heritage markers */
+    .story__markers {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      border: 1px solid var(--line);
+      margin-bottom: 2.5rem;
+    }
+
+    .story__marker {
+      padding: 1.1rem 1rem;
+      border-right: 1px solid var(--line);
+      text-align: left;
+    }
+
+    .story__marker:last-child { border-right: none; }
+
+    .story__marker-label {
+      font-family: var(--font-body);
+      font-size: 0.52rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ember);
+      margin-bottom: 0.4rem;
+    }
+
+    .story__marker-value {
+      font-family: var(--font-display);
+      font-size: 0.82rem;
+      font-weight: 500;
+      color: var(--bone);
+      line-height: 1.35;
+    }
+
+    /* Pull quote */
+    .story__pull {
+      font-family: var(--font-display);
+      font-size: clamp(1rem, 1.8vw, 1.2rem);
+      font-weight: 300;
+      font-style: italic;
+      color: var(--bone-dim);
+      border-top: 1px solid var(--line);
+      padding-top: 1.6rem;
+    }
+
+    /* ── Scroll reveal ── */
+    .story__photo-col,
+    .story__text-col {
+      opacity: 0;
+      transform: translateY(32px);
+      transition: opacity 0.85s cubic-bezier(0.22, 1, 0.36, 1),
+                  transform 0.85s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .story__photo-col.visible { opacity: 1; transform: translateY(0); }
+    .story__text-col.visible  {
+      opacity: 1; transform: translateY(0);
+      transition-delay: 0.18s;
+    }
+
+    /* ── Story responsive ── */
+    @media (max-width: 768px) {
+      .story__grid {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+      .story__photo-wrap { aspect-ratio: 3 / 4; }
+      .story__photo-wrap img {
+        object-position: center 38%; /* frame HICKS + BBQ, not just the top */
+      }
+      .story__markers { grid-template-columns: repeat(3, 1fr); }
+    }
+
+    @media (max-width: 480px) {
+      .story__markers { grid-template-columns: 1fr; }
+      .story__marker {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+      }
+      .story__marker:last-child { border-bottom: none; }
+    }
+
+    /* ================================================================
+       MENU
+    ================================================================ */
+    .menu {
+      background: var(--coal);
+      padding: clamp(5rem, 11vh, 9rem) 0;
+      border-top: 1px solid var(--line);
+    }
+
+    /* ── Header ── */
+    .menu__header {
+      text-align: center;
+      margin-bottom: clamp(2.5rem, 5vh, 4rem);
+    }
+
+    .menu__eyebrow {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 1rem;
+      font-family: var(--font-body);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.25em;
+      text-transform: uppercase;
+      color: var(--ember);
+      margin-bottom: 1.25rem;
+    }
+
+    .menu__eyebrow-line {
+      flex-shrink: 0;
+      width: 2rem;
+      height: 1px;
+      background: rgba(215, 84, 42, 0.4);
+    }
+
+    .menu__heading {
+      font-family: var(--font-display);
+      font-size: clamp(1.7rem, 3.5vw, 2.6rem);
+      font-weight: 600;
+      line-height: 1.15;
+      color: var(--bone);
+      margin-bottom: 0.75rem;
+    }
+
+    .menu__subhead {
+      font-family: var(--font-body);
+      font-size: 0.83rem;
+      font-weight: 300;
+      color: var(--bone-dim);
+      letter-spacing: 0.04em;
+    }
+
+    /* ── Tab bar ── */
+    .menu__tabs-wrap {
+      overflow-x: auto;
+      scrollbar-width: none;
+      -webkit-overflow-scrolling: touch;
+      border-bottom: 1px solid var(--line);
+    }
+    .menu__tabs-wrap::-webkit-scrollbar { display: none; }
+
+    .menu__tabs {
+      display: flex;
+      width: max-content;
+      min-width: 100%;
+    }
+
+    .menu__tab {
+      display: inline-flex;
+      align-items: center;
+      gap: 0.5em;
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 500;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bone-dim);
+      padding: 1rem 1.5rem;
+      border: none;
+      border-bottom: 2px solid transparent;
+      margin-bottom: -1px;
+      background: none;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: color 0.2s, border-color 0.2s;
+    }
+    .menu__tab:hover { color: var(--bone); }
+    .menu__tab[aria-selected="true"] {
+      color: var(--bone);
+      border-bottom-color: var(--ember);
+    }
+
+    .menu__tab-dot {
+      width: 5px;
+      height: 5px;
+      border-radius: 50%;
+      background: var(--ember);
+      flex-shrink: 0;
+    }
+
+    /* ── Panels ── */
+    .menu__panel {
+      display: none;
+      padding-top: 2.25rem;
+      animation: panelFade 0.22s ease both;
+    }
+    .menu__panel.active { display: block; }
+
+    @keyframes panelFade {
+      from { opacity: 0; transform: translateY(6px); }
+      to   { opacity: 1; transform: translateY(0); }
+    }
+
+    @keyframes menuSkeletonShimmer {
+      0%   { background-position: 200% 0; }
+      100% { background-position: -200% 0; }
+    }
+
+    /* Panel note strip */
+    .menu__panel-note {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-weight: 400;
+      color: var(--bone-dim);
+      letter-spacing: 0.04em;
+      border-left: 2px solid var(--ember);
+      background: rgba(215, 84, 42, 0.05);
+      padding: 0.65rem 1rem;
+      margin-bottom: 1.5rem;
+    }
+
+    /* Browse: list + detail */
+    .menu__browse {
+      display: grid;
+      grid-template-columns: minmax(11rem, 16rem) 1fr;
+      gap: clamp(1.25rem, 3vw, 2.5rem);
+      align-items: stretch;
+      min-height: clamp(22rem, 42vh, 28rem);
+    }
+
+    .menu__list-col {
+      display: flex;
+      flex-direction: column;
+      min-height: 0;
+      border-right: 1px solid var(--line);
+    }
+
+    .menu__list-scroll {
+      overflow-y: auto;
+      flex: 1;
+      max-height: clamp(22rem, 42vh, 28rem);
+      scrollbar-width: thin;
+      scrollbar-color: rgba(167, 151, 127, 0.35) transparent;
+    }
+    .menu__list-scroll::-webkit-scrollbar { width: 4px; }
+    .menu__list-scroll::-webkit-scrollbar-thumb {
+      background: rgba(167, 151, 127, 0.35);
+      border-radius: 2px;
+    }
+
+    .menu__list-more {
+      display: none;
+    }
+
+    .menu__list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .menu__subsection {
+      font-family: var(--font-display);
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.18em;
+      text-transform: uppercase;
+      color: rgba(167, 151, 127, 0.5);
+      padding: 1rem 1rem 0.35rem;
+    }
+    .menu__subsection:first-child { padding-top: 0.25rem; }
+
+    .menu__list-item {
+      display: block;
+      width: 100%;
+      text-align: left;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 400;
+      color: var(--bone-dim);
+      padding: 0.72rem 1rem;
+      border: none;
+      border-left: 2px solid transparent;
+      background: none;
+      cursor: pointer;
+      transition: color 0.18s, background 0.18s, border-color 0.18s;
+    }
+    .menu__list-item:hover { color: var(--bone); }
+    .menu__list-item.is-active {
+      color: var(--bone);
+      border-left-color: var(--ember);
+      background: rgba(215, 84, 42, 0.07);
+    }
+
+    .menu__detail-col {
+      position: relative;
+      min-height: clamp(22rem, 44vh, 30rem);
+    }
+
+    .menu__detail {
+      display: none;
+      animation: panelFade 0.2s ease both;
+    }
+    .menu__detail.is-active { display: block; }
+
+    .menu__detail-layout {
+      display: grid;
+      grid-template-columns: clamp(13rem, 24vw, 20rem) 1fr;
+      gap: clamp(1.25rem, 3vw, 2.5rem);
+      align-items: center;
+      min-height: clamp(20rem, 42vh, 28rem);
+    }
+
+    .menu__detail-media {
+      position: sticky;
+      top: 0;
+      height: 100%;
+    }
+
+    .menu__detail-skeleton,
+    .menu__detail-img {
+      display: block;
+      width: 100%;
+      aspect-ratio: 3 / 4;
+      min-height: clamp(18rem, 38vh, 26rem);
+      max-height: min(34rem, 58vh);
+      border-radius: 3px;
+      border: 1px solid var(--line);
+    }
+
+    .menu__detail-skeleton {
+      background: linear-gradient(
+        105deg,
+        rgba(167, 151, 127, 0.08) 0%,
+        rgba(167, 151, 127, 0.16) 40%,
+        rgba(167, 151, 127, 0.08) 80%
+      );
+      background-size: 200% 100%;
+      animation: menuSkeletonShimmer 1.6s ease-in-out infinite;
+    }
+
+    .menu__detail-img {
+      object-fit: cover;
+      object-position: center;
+    }
+
+    .menu__detail-body {
+      min-width: 0;
+      max-width: 26rem;
+      display: flex;
+      flex-direction: column;
+      justify-content: center;
+      gap: 0;
+    }
+
+    .menu__detail-title {
+      font-family: var(--font-display);
+      font-size: clamp(1.35rem, 2.5vw, 1.75rem);
+      font-weight: 600;
+      color: var(--bone);
+      line-height: 1.2;
+      margin-bottom: 0.65rem;
+    }
+
+    .menu__detail-desc {
+      font-family: var(--font-body);
+      font-size: 0.86rem;
+      font-weight: 300;
+      line-height: 1.65;
+      color: var(--bone-dim);
+      margin-bottom: 0;
+    }
+
+    .menu__detail-prices {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 1.25rem 2rem;
+      margin-top: 1.25rem;
+      padding-top: 1.25rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .menu__detail-price {
+      display: flex;
+      flex-direction: column;
+      gap: 0.2rem;
+    }
+
+    .menu__detail-price-label {
+      font-family: var(--font-body);
+      font-size: 0.52rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: rgba(167, 151, 127, 0.5);
+    }
+
+    .menu__detail-price-value {
+      font-family: var(--font-display);
+      font-size: 1.15rem;
+      font-weight: 500;
+      color: var(--bone);
+    }
+    .menu__detail-price-value.is-muted { color: var(--bone-dim); }
+
+    /* ── Menu responsive ── */
+    @media (max-width: 768px) {
+      .menu__browse {
+        grid-template-columns: 1fr;
+        min-height: 0;
+      }
+      .menu__list-col {
+        border-right: none;
+        border-bottom: 1px solid var(--line);
+        max-height: none;
+      }
+      .menu__list-col {
+        position: relative;
+      }
+
+      .menu__list-scroll {
+        max-height: 11rem;
+        scrollbar-width: none;
+      }
+      .menu__list-scroll::-webkit-scrollbar { display: none; }
+
+      .menu__list-col--more::after {
+        content: '';
+        position: absolute;
+        bottom: 0;
+        left: 0;
+        right: 0;
+        height: 3.25rem;
+        background: linear-gradient(to top, var(--coal) 35%, transparent);
+        pointer-events: none;
+        z-index: 1;
+      }
+
+      .menu__list-more {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: absolute;
+        bottom: 0.15rem;
+        left: 50%;
+        transform: translateX(-50%);
+        z-index: 2;
+        width: 2.25rem;
+        height: 2.25rem;
+        padding: 0;
+        border: 1px solid var(--line);
+        border-radius: 50%;
+        background: rgba(20, 17, 15, 0.92);
+        color: var(--bone-dim);
+        cursor: pointer;
+        transition: color 0.2s, border-color 0.2s, background 0.2s;
+      }
+
+      .menu__list-more:hover,
+      .menu__list-more:focus-visible {
+        color: var(--bone);
+        border-color: rgba(215, 84, 42, 0.45);
+        background: rgba(20, 17, 15, 0.98);
+        outline: none;
+      }
+
+      .menu__list-more svg {
+        width: 0.85rem;
+        height: 0.85rem;
+        display: block;
+      }
+
+      .menu__list-more[hidden] {
+        display: none;
+      }
+
+      .menu__detail-col { min-height: 18rem; }
+      .menu__detail-layout {
+        grid-template-columns: clamp(10rem, 36vw, 14rem) 1fr;
+        min-height: 16rem;
+      }
+      .menu__detail-skeleton,
+      .menu__detail-img {
+        min-height: 14rem;
+        max-height: 22rem;
+      }
+    }
+
+    @media (max-width: 640px) {
+      .menu__tab { padding: 0.85rem 1rem; font-size: 0.62rem; }
+      .menu__list-item { font-size: 0.84rem; padding: 0.65rem 0.85rem; }
+      .menu__detail-title { font-size: 1.2rem; }
+      .menu__detail-skeleton,
+      .menu__detail-img {
+        min-height: 12rem;
+        max-height: 18rem;
+      }
+    }
+
+    /* ================================================================
+       FOOTER
+    ================================================================ */
+    .site-footer {
+      background: #0d0b08;
+      border-top: 2px solid var(--ember);
+      position: relative;
+    }
+
+    .footer__main {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: clamp(3.5rem, 8vw, 6rem) var(--gutter) clamp(2.5rem, 5vw, 4rem);
+      display: grid;
+      grid-template-columns: 2fr 1fr 1.4fr;
+      gap: clamp(2.5rem, 6vw, 5rem);
+    }
+
+    /* Column 1: logo + tagline */
+    .footer__brand {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .footer__logo {
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      text-decoration: none;
+      margin-bottom: 1.35rem;
+    }
+
+    .footer__badge {
+      width: 44px;
+      height: 44px;
+      flex-shrink: 0;
+    }
+
+    .footer__wordmark {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+      line-height: 1;
+    }
+
+    .footer__wordmark-hicks {
+      font-family: var(--font-script);
+      font-size: 1.55rem;
+      color: var(--bone);
+      line-height: 1;
+    }
+
+    .footer__wordmark-bbq {
+      font-family: var(--font-display);
+      font-size: 0.6rem;
+      font-weight: 700;
+      letter-spacing: 0.22em;
+      color: var(--bone-dim);
+      text-transform: uppercase;
+    }
+
+    .footer__tagline {
+      font-family: var(--font-display);
+      font-style: italic;
+      font-size: 1.05rem;
+      color: var(--bone);
+      line-height: 1.45;
+      margin-bottom: 1.25rem;
+      max-width: 22ch;
+    }
+
+    .footer__thank-you {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      letter-spacing: 0.1em;
+      color: var(--bone-dim);
+    }
+
+    /* Column 2: hours */
+    .footer__col-label {
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--ember);
+      margin-bottom: 1.1rem;
+    }
+
+    .footer__hours {
+      display: flex;
+      flex-direction: column;
+      gap: 0.5rem;
+    }
+
+    .footer__hours-row {
+      display: flex;
+      flex-direction: column;
+      gap: 0.1rem;
+    }
+
+    .footer__hours-day {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 600;
+      color: var(--bone);
+    }
+
+    .footer__hours-time {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      color: var(--bone-dim);
+    }
+
+    .footer__hours-closed {
+      color: rgba(167, 151, 127, 0.38);
+    }
+
+    /* Column 3: find us */
+    .footer__find-us {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .footer__address {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      line-height: 1.65;
+      color: var(--bone-dim);
+      margin-bottom: 1.25rem;
+    }
+
+    .footer__links {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .footer__link {
+      display: flex;
+      align-items: center;
+      gap: 0.55rem;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--bone-dim);
+      text-decoration: none;
+      transition: color 0.15s;
+    }
+
+    .footer__link:hover { color: var(--bone); }
+
+    .footer__link svg { color: var(--ember); flex-shrink: 0; }
+
+    /* Bottom bar */
+    .footer__bar {
+      border-top: 1px solid var(--line);
+    }
+
+    .footer__bar-inner {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: 1.1rem var(--gutter);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .footer__bar-left {
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      color: rgba(167, 151, 127, 0.38);
+      letter-spacing: 0.06em;
+    }
+
+    .footer__mockup-note {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      color: rgba(167, 151, 127, 0.28);
+      font-style: italic;
+      text-align: right;
+    }
+
+    @media (max-width: 768px) {
+      .footer__main {
+        grid-template-columns: 1fr 1fr;
+      }
+      .footer__brand {
+        grid-column: 1 / -1;
+      }
+    }
+
+    @media (max-width: 480px) {
+      .footer__main {
+        grid-template-columns: 1fr;
+      }
+      .footer__bar-inner {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 0.4rem;
+      }
+      .footer__mockup-note { text-align: left; }
+    }
+
+    /* ================================================================
+       VISIT
+    ================================================================ */
+    .visit {
+      background: var(--char);
+      border-top: 1px solid var(--line);
+    }
+
+    .visit__container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: clamp(4rem, 10vw, 7rem) var(--gutter);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(3rem, 6vw, 5rem);
+      align-items: start;
+    }
+
+    /* Left: info */
+    .visit__eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ember);
+      margin-bottom: 1.1rem;
+    }
+
+    .visit__headline {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--bone);
+      line-height: 1.1;
+      margin-bottom: 0.35rem;
+    }
+
+    .visit__sub {
+      font-family: var(--font-body);
+      font-size: 0.95rem;
+      color: var(--bone-dim);
+      margin-bottom: 2.5rem;
+    }
+
+    /* Hours */
+    .visit__hours-label {
+      font-family: var(--font-body);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--bone-dim);
+      margin-bottom: 0.85rem;
+    }
+
+    .visit__hours-table {
+      border-collapse: collapse;
+      width: 100%;
+      margin-bottom: 0.75rem;
+    }
+
+    .visit__hours-table tr {
+      border-bottom: 1px solid var(--line);
+    }
+
+    .visit__hours-table tr:last-child {
+      border-bottom: none;
+    }
+
+    .visit__hours-table td {
+      font-family: var(--font-body);
+      font-size: 0.9rem;
+      padding: 0.6rem 0;
+      line-height: 1.3;
+    }
+
+    .visit__hours-table td:first-child {
+      color: var(--bone);
+      font-weight: 500;
+      width: 55%;
+    }
+
+    .visit__hours-table td:last-child {
+      color: var(--bone-dim);
+      text-align: right;
+    }
+
+    .visit__hours-table .closed {
+      color: rgba(167, 151, 127, 0.45);
+    }
+
+    .visit__hours-confirm {
+      font-family: var(--font-body);
+      font-size: 0.7rem;
+      font-style: italic;
+      color: rgba(167, 151, 127, 0.45);
+      margin-bottom: 2rem;
+    }
+
+    /* Sell-out note */
+    .visit__sellout {
+      display: flex;
+      align-items: flex-start;
+      gap: 0.6rem;
+      padding: 0.9rem 1rem;
+      background: rgba(215, 84, 42, 0.07);
+      border-left: 3px solid var(--ember);
+      margin-bottom: 2rem;
+    }
+
+    .visit__sellout-text {
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      line-height: 1.55;
+      color: var(--bone-dim);
+    }
+
+    .visit__sellout-text strong {
+      color: var(--ember);
+      font-weight: 600;
+    }
+
+    /* Contact links */
+    .visit__contacts {
+      display: flex;
+      flex-direction: column;
+      gap: 0.6rem;
+    }
+
+    .visit__contact-link {
+      display: flex;
+      align-items: center;
+      gap: 0.75rem;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 500;
+      color: var(--bone);
+      text-decoration: none;
+      padding: 0.75rem 1rem;
+      border: 1px solid var(--line);
+      background: var(--coal);
+      transition: border-color 0.18s, background 0.18s;
+    }
+
+    .visit__contact-link:hover {
+      border-color: rgba(241, 230, 210, 0.3);
+      background: var(--smoke);
+    }
+
+    .visit__contact-link svg {
+      flex-shrink: 0;
+      color: var(--ember);
+    }
+
+    /* Right: map */
+    .visit__map-col {
+      display: flex;
+      flex-direction: column;
+      gap: 0;
+    }
+
+    .visit__map-wrap {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 4 / 3;
+      overflow: hidden;
+      background: var(--smoke);
+    }
+
+    .visit__map-wrap iframe {
+      position: absolute;
+      inset: 0;
+      width: 100%;
+      height: 100%;
+      border: 0;
+      filter: grayscale(0.25) contrast(0.95);
+    }
+
+    .visit__directions {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 0.85rem 1rem;
+      background: var(--coal);
+      border: 1px solid var(--line);
+      border-top: none;
+    }
+
+    .visit__directions-address {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      color: var(--bone-dim);
+      line-height: 1.4;
+    }
+
+    .visit__directions-link {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      color: var(--ember);
+      text-decoration: none;
+      white-space: nowrap;
+      flex-shrink: 0;
+      margin-left: 1rem;
+      transition: color 0.15s;
+    }
+
+    .visit__directions-link:hover { color: var(--gold); }
+
+    @media (max-width: 768px) {
+      .visit__container {
+        grid-template-columns: 1fr;
+      }
+      .visit__map-col {
+        order: -1; /* map first on mobile */
+      }
+      .visit__map-wrap {
+        aspect-ratio: 16 / 9;
+      }
+    }
+
+    /* ================================================================
+       GOOD TO KNOW: FAQ
+    ================================================================ */
+    .faq {
+      background: var(--coal);
+      border-top: 1px solid var(--line);
+    }
+
+    .faq__container {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: clamp(4rem, 10vw, 7rem) var(--gutter);
+    }
+
+    .faq__header {
+      margin-bottom: clamp(3rem, 6vw, 4.5rem);
+    }
+
+    .faq__eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ember);
+      margin-bottom: 1.1rem;
+    }
+
+    .faq__headline {
+      font-family: var(--font-display);
+      font-size: clamp(2rem, 4vw, 3rem);
+      font-weight: 700;
+      color: var(--bone);
+      line-height: 1.1;
+    }
+
+    .faq__grid {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      column-gap: clamp(3rem, 7vw, 6rem);
+      row-gap: 0;
+    }
+
+    .faq__item {
+      padding: clamp(1.5rem, 3vw, 2rem) 0;
+      border-top: 1px solid var(--line);
+    }
+
+    .faq__num {
+      font-family: var(--font-display);
+      font-size: 0.62rem;
+      font-weight: 700;
+      letter-spacing: 0.16em;
+      color: var(--ember);
+      margin-bottom: 0.6rem;
+    }
+
+    .faq__question {
+      font-family: var(--font-body);
+      font-size: 0.97rem;
+      font-weight: 700;
+      color: var(--bone);
+      margin-bottom: 0.6rem;
+      line-height: 1.35;
+    }
+
+    .faq__answer {
+      font-family: var(--font-body);
+      font-size: 0.87rem;
+      line-height: 1.74;
+      color: var(--bone-dim);
+    }
+
+    .faq__answer a {
+      color: var(--bone);
+      text-decoration: underline;
+      text-decoration-color: var(--ember);
+      text-underline-offset: 2px;
+      transition: color 0.15s;
+    }
+
+    .faq__answer a:hover { color: var(--ember); }
+
+    @media (max-width: 640px) {
+      .faq__grid { grid-template-columns: 1fr; }
+    }
+
+    /* ================================================================
+       PREORDER SECTION
+    ================================================================ */
+    .preorder {
+      background: var(--char);
+      border-top: 1px solid var(--line);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .preorder__photo-strip {
+      width: 100%;
+      height: clamp(200px, 36vh, 340px);
+      position: relative;
+      overflow: hidden;
+    }
+
+    .preorder__photo-strip img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      object-position: center 55%;
+      filter: brightness(0.5);
+      display: block;
+    }
+
+    .preorder__photo-strip::after {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(to bottom, transparent 30%, var(--char) 100%);
+    }
+
+    .preorder__body {
+      max-width: var(--max-w);
+      margin: 0 auto;
+      padding: clamp(3rem, 8vw, 5.5rem) var(--gutter) clamp(4rem, 10vw, 7rem);
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: clamp(2.5rem, 6vw, 5rem);
+      align-items: start;
+    }
+
+    .preorder__eyebrow {
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.22em;
+      text-transform: uppercase;
+      color: var(--ember);
+      margin-bottom: 1.1rem;
+    }
+
+    .preorder__headline {
+      font-family: var(--font-display);
+      font-size: clamp(2.4rem, 5vw, 3.75rem);
+      font-weight: 700;
+      color: var(--bone);
+      line-height: 1.08;
+      margin-bottom: 1.75rem;
+    }
+
+    .preorder__headline em {
+      font-style: italic;
+      color: var(--gold);
+    }
+
+    .preorder__body-copy {
+      font-family: var(--font-body);
+      font-size: 1rem;
+      line-height: 1.75;
+      color: var(--bone-dim);
+      max-width: 44ch;
+      margin-bottom: 2.25rem;
+    }
+
+    .preorder__body-copy strong {
+      color: var(--bone);
+      font-weight: 600;
+    }
+
+    .preorder__cta-row {
+      display: flex;
+      align-items: center;
+      gap: 1.5rem;
+      flex-wrap: wrap;
+    }
+
+    .preorder__slots-note {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      letter-spacing: 0.08em;
+      color: var(--bone-dim);
+    }
+
+    /* Right side: how-it-works card */
+    .preorder__steps-card {
+      background: var(--coal);
+      border: 1px solid var(--line);
+      padding: clamp(1.75rem, 4vw, 2.5rem);
+      position: relative;
+    }
+
+    .preorder__steps-card::before {
+      content: '';
+      position: absolute;
+      top: 0; left: 0; right: 0;
+      height: 3px;
+      background: linear-gradient(to right, var(--ember), var(--gold));
+    }
+
+    .preorder__steps-card-label {
+      font-family: var(--font-body);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--bone-dim);
+      margin-bottom: 1.5rem;
+    }
+
+    .preorder__steps-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 1.4rem;
+    }
+
+    .preorder__step-item {
+      display: flex;
+      gap: 1rem;
+      align-items: flex-start;
+    }
+
+    .preorder__step-num {
+      flex-shrink: 0;
+      width: 26px;
+      height: 26px;
+      border-radius: 50%;
+      background: var(--ember);
+      color: var(--bone);
+      font-family: var(--font-display);
+      font-size: 0.72rem;
+      font-weight: 700;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin-top: 0.1rem;
+    }
+
+    .preorder__step-text {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      line-height: 1.55;
+      color: var(--bone-dim);
+    }
+
+    .preorder__step-text strong {
+      color: var(--bone);
+      font-weight: 600;
+      display: block;
+      margin-bottom: 0.12rem;
+      font-size: 0.9rem;
+    }
+
+    .preorder__slots-availability {
+      margin-top: 1.1rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .preorder__slots-track {
+      height: 6px;
+      background: rgba(241, 230, 210, 0.08);
+      border-radius: 3px;
+      overflow: hidden;
+      margin-bottom: 0.65rem;
+    }
+
+    .preorder__slots-fill {
+      height: 100%;
+      width: 0;
+      background: linear-gradient(to right, var(--ember), var(--gold));
+      border-radius: 3px;
+      transition: width 0.45s ease;
+    }
+
+    .preorder__slots-msg {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      line-height: 1.45;
+      color: var(--bone-dim);
+    }
+
+    .preorder__slots-msg strong {
+      display: inline;
+      margin-bottom: 0;
+      font-size: inherit;
+      color: var(--ember);
+      font-weight: 700;
+    }
+
+    @media (max-width: 768px) {
+      .preorder__body {
+        grid-template-columns: 1fr;
+        gap: 2.5rem;
+      }
+    }
+
+    /* ================================================================
+       PREORDER MODAL
+    ================================================================ */
+    .modal-overlay {
+      position: fixed;
+      inset: 0;
+      background: rgba(10, 8, 6, 0.92);
+      z-index: 10000;
+      display: flex;
+      align-items: flex-start;
+      justify-content: center;
+      padding: clamp(0.75rem, 3vw, 2rem);
+      overflow-y: auto;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 0.28s ease;
+    }
+
+    .modal-overlay.open {
+      opacity: 1;
+      pointer-events: all;
+    }
+
+    .modal {
+      background: var(--coal);
+      border: 1px solid rgba(241, 230, 210, 0.12);
+      width: 100%;
+      max-width: 600px;
+      margin: auto;
+      position: relative;
+      transform: translateY(20px);
+      transition: transform 0.35s cubic-bezier(0.22, 1, 0.36, 1);
+    }
+
+    .modal-overlay.open .modal {
+      transform: translateY(0);
+    }
+
+    /* Header */
+    .modal__header {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 1.1rem 1.5rem;
+      border-bottom: 1px solid var(--line);
+      background: var(--char);
+    }
+
+    .modal__title {
+      font-family: var(--font-display);
+      font-size: 0.95rem;
+      font-weight: 700;
+      color: var(--bone);
+      letter-spacing: 0.04em;
+    }
+
+    .modal__close {
+      background: none;
+      border: none;
+      cursor: pointer;
+      color: var(--bone-dim);
+      padding: 0.35rem;
+      line-height: 1;
+      font-size: 1.2rem;
+      transition: color 0.15s;
+    }
+
+    .modal__close:hover { color: var(--bone); }
+
+    /* Step progress bar */
+    .modal__progress {
+      display: flex;
+      align-items: stretch;
+      background: var(--char);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .modal__prog-step {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 0.3rem;
+      padding: 0.85rem 0.5rem;
+      position: relative;
+    }
+
+    .modal__prog-step + .modal__prog-step::before {
+      content: '';
+      position: absolute;
+      left: 0; top: 50%; transform: translateY(-50%);
+      width: 1px; height: 40%;
+      background: var(--line);
+    }
+
+    .modal__prog-dot {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      border: 1.5px solid rgba(241, 230, 210, 0.18);
+      background: transparent;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      font-family: var(--font-display);
+      font-size: 0.68rem;
+      font-weight: 700;
+      color: rgba(167, 151, 127, 0.5);
+      transition: all 0.22s;
+    }
+
+    .modal__prog-step.active .modal__prog-dot {
+      background: var(--ember);
+      border-color: var(--ember);
+      color: #fff;
+    }
+
+    .modal__prog-step.done .modal__prog-dot {
+      background: var(--gold);
+      border-color: var(--gold);
+      color: var(--char);
+    }
+
+    .modal__prog-label {
+      font-family: var(--font-body);
+      font-size: 0.58rem;
+      font-weight: 600;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      color: rgba(167, 151, 127, 0.45);
+      white-space: nowrap;
+    }
+
+    .modal__prog-step.active .modal__prog-label { color: var(--ember); }
+    .modal__prog-step.done  .modal__prog-label { color: var(--gold); }
+
+    /* Body */
+    .modal__body {
+      padding: 1.75rem 1.5rem 1.25rem;
+    }
+
+    .modal__panel { display: none; }
+    .modal__panel.active { display: block; }
+
+    /* ── Step 1: Item picker ── */
+    .item-picker__list {
+      display: flex;
+      flex-direction: column;
+    }
+
+    .item-row {
+      display: flex;
+      align-items: center;
+      gap: 0.9rem;
+      padding: 0.9rem 0;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .item-row:last-child { border-bottom: none; }
+
+    .item-row__info { flex: 1; min-width: 0; }
+
+    .item-row__name {
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      font-weight: 600;
+      color: var(--bone);
+    }
+
+    .item-row__detail {
+      font-family: var(--font-body);
+      font-size: 0.72rem;
+      color: var(--bone-dim);
+      margin-top: 0.1rem;
+    }
+
+    .item-row__price {
+      font-family: var(--font-display);
+      font-size: 0.9rem;
+      font-weight: 700;
+      color: var(--gold);
+      white-space: nowrap;
+      text-align: right;
+      flex-shrink: 0;
+    }
+
+    .item-row__price-unit {
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      color: var(--bone-dim);
+      font-weight: 400;
+    }
+
+    .stepper {
+      display: flex;
+      align-items: center;
+      border: 1px solid rgba(241, 230, 210, 0.14);
+      flex-shrink: 0;
+    }
+
+    .stepper__btn {
+      background: none;
+      border: none;
+      width: 30px;
+      height: 30px;
+      cursor: pointer;
+      color: var(--bone-dim);
+      font-size: 1rem;
+      font-family: var(--font-body);
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      transition: background 0.14s, color 0.14s;
+    }
+
+    .stepper__btn:hover { background: var(--smoke); color: var(--bone); }
+    .stepper__btn:disabled { opacity: 0.3; cursor: not-allowed; }
+
+    .stepper__count {
+      min-width: 26px;
+      text-align: center;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      font-weight: 600;
+      color: var(--bone);
+      background: var(--smoke);
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+    }
+
+    .item-picker__total-bar {
+      display: flex;
+      align-items: baseline;
+      justify-content: space-between;
+      margin-top: 1.25rem;
+      padding-top: 1.1rem;
+      border-top: 1px solid rgba(241, 230, 210, 0.2);
+    }
+
+    .item-picker__total-label {
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.14em;
+      text-transform: uppercase;
+      color: var(--bone-dim);
+    }
+
+    .item-picker__total-amt {
+      font-family: var(--font-display);
+      font-size: 1.75rem;
+      font-weight: 700;
+      color: var(--bone);
+    }
+
+    /* ── Step 2: Pickup details ── */
+    .form-group { margin-bottom: 1.2rem; }
+
+    .form-label {
+      display: block;
+      font-family: var(--font-body);
+      font-size: 0.65rem;
+      font-weight: 600;
+      letter-spacing: 0.15em;
+      text-transform: uppercase;
+      color: var(--bone-dim);
+      margin-bottom: 0.45rem;
+    }
+
+    .form-input,
+    .form-select {
+      width: 100%;
+      box-sizing: border-box;
+      background: var(--smoke);
+      border: 1px solid rgba(241, 230, 210, 0.14);
+      color: var(--bone);
+      padding: 0.75rem 1rem;
+      font-family: var(--font-body);
+      font-size: 0.88rem;
+      outline: none;
+      transition: border-color 0.18s;
+      -webkit-appearance: none;
+      border-radius: 0;
+    }
+
+    .form-input:focus,
+    .form-select:focus { border-color: var(--ember); }
+
+    .form-input::placeholder { color: rgba(167, 151, 127, 0.45); }
+
+    .form-select {
+      background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='8' viewBox='0 0 12 8'%3E%3Cpath d='M1 1l5 5 5-5' stroke='%23a7977f' stroke-width='1.5' fill='none' stroke-linecap='round'/%3E%3C/svg%3E");
+      background-repeat: no-repeat;
+      background-position: right 1rem center;
+      padding-right: 2.5rem;
+      cursor: pointer;
+    }
+
+    .form-select option { background: var(--coal); }
+
+    .form-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    .form-hint {
+      font-family: var(--font-body);
+      font-size: 0.73rem;
+      color: var(--bone-dim);
+      line-height: 1.55;
+      margin-top: 0.6rem;
+    }
+
+    @media (max-width: 480px) {
+      .form-row { grid-template-columns: 1fr; }
+    }
+
+    /* ── Step 3: Payment ── */
+    .payment__demo-notice {
+      background: rgba(215, 84, 42, 0.08);
+      border: 1px solid rgba(215, 84, 42, 0.28);
+      padding: 0.8rem 1rem;
+      margin-bottom: 1.4rem;
+      display: flex;
+      align-items: flex-start;
+      gap: 0.7rem;
+    }
+
+    .payment__demo-icon {
+      flex-shrink: 0;
+      font-size: 0.9rem;
+      line-height: 1.4;
+    }
+
+    .payment__demo-text {
+      font-family: var(--font-body);
+      font-size: 0.78rem;
+      color: var(--ember);
+      line-height: 1.5;
+    }
+
+    .payment__demo-text strong { font-weight: 700; }
+
+    .payment__summary {
+      background: var(--smoke);
+      border: 1px solid var(--line);
+      padding: 1.1rem 1.25rem;
+      margin-bottom: 1.4rem;
+    }
+
+    .payment__summary-title {
+      font-family: var(--font-body);
+      font-size: 0.62rem;
+      font-weight: 600;
+      letter-spacing: 0.16em;
+      text-transform: uppercase;
+      color: var(--bone-dim);
+      margin-bottom: 0.85rem;
+    }
+
+    .payment__summary-items {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 0.45rem;
+      margin-bottom: 0.85rem;
+    }
+
+    .payment__summary-item {
+      display: flex;
+      justify-content: space-between;
+      font-family: var(--font-body);
+      font-size: 0.82rem;
+      color: var(--bone-dim);
+    }
+
+    .payment__summary-item span:last-child { color: var(--bone); }
+
+    .payment__summary-total {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      padding-top: 0.7rem;
+      border-top: 1px solid var(--line);
+    }
+
+    .payment__total-label {
+      font-family: var(--font-body);
+      font-size: 0.68rem;
+      font-weight: 600;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bone-dim);
+    }
+
+    .payment__total-amt {
+      font-family: var(--font-display);
+      font-size: 1.35rem;
+      font-weight: 700;
+      color: var(--bone);
+    }
+
+    .card-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr;
+      gap: 1rem;
+    }
+
+    @media (max-width: 480px) { .card-row { grid-template-columns: 1fr; } }
+
+    .stripe-badge {
+      display: flex;
+      align-items: center;
+      gap: 0.4rem;
+      margin-top: 1rem;
+      font-family: var(--font-body);
+      font-size: 0.62rem;
+      color: rgba(167, 151, 127, 0.4);
+      letter-spacing: 0.07em;
+    }
+
+    /* ── Step 4: Confirmation ── */
+    .confirm__check {
+      width: 52px;
+      height: 52px;
+      background: rgba(217, 159, 62, 0.1);
+      border: 2px solid var(--gold);
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      margin: 0 auto 1.35rem;
+      color: var(--gold);
+    }
+
+    .confirm__headline {
+      font-family: var(--font-display);
+      font-size: 1.55rem;
+      font-weight: 700;
+      color: var(--bone);
+      text-align: center;
+      margin-bottom: 0.4rem;
+    }
+
+    .confirm__sub {
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+      color: var(--bone-dim);
+      text-align: center;
+      margin-bottom: 1.75rem;
+    }
+
+    .confirm__card {
+      background: var(--smoke);
+      border: 1px solid var(--line);
+      padding: 1.4rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .confirm__order-block {
+      text-align: center;
+      padding-bottom: 1.25rem;
+      margin-bottom: 1.1rem;
+      border-bottom: 1px solid var(--line);
+    }
+
+    .confirm__order-label {
+      font-family: var(--font-body);
+      font-size: 0.6rem;
+      font-weight: 600;
+      letter-spacing: 0.2em;
+      text-transform: uppercase;
+      color: var(--bone-dim);
+      margin-bottom: 0.4rem;
+    }
+
+    .confirm__order-num {
+      font-family: var(--font-display);
+      font-size: 1.85rem;
+      font-weight: 700;
+      color: var(--gold);
+      letter-spacing: 0.12em;
+    }
+
+    .confirm__details {
+      display: flex;
+      flex-direction: column;
+      gap: 0.65rem;
+    }
+
+    .confirm__detail-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      font-family: var(--font-body);
+      font-size: 0.85rem;
+    }
+
+    .confirm__detail-label {
+      font-size: 0.68rem;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--bone-dim);
+      font-weight: 600;
+    }
+
+    .confirm__detail-val {
+      color: var(--bone);
+      font-weight: 500;
+      text-align: right;
+      max-width: 65%;
+    }
+
+    .confirm__slots-bar {
+      background: rgba(215, 84, 42, 0.06);
+      border: 1px solid rgba(215, 84, 42, 0.22);
+      padding: 0.9rem 1.1rem;
+      display: flex;
+      align-items: center;
+      gap: 0.85rem;
+      margin-bottom: 1.25rem;
+    }
+
+    .confirm__slots-pulse {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--ember);
+      flex-shrink: 0;
+      animation: slotPulse 1.9s ease-in-out infinite;
+    }
+
+    @keyframes slotPulse {
+      0%, 100% { opacity: 1; transform: scale(1); }
+      50% { opacity: 0.45; transform: scale(0.75); }
+    }
+
+    .confirm__slots-text {
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      color: var(--bone-dim);
+      line-height: 1.45;
+    }
+
+    .confirm__slots-text strong { color: var(--ember); font-weight: 700; }
+
+    .confirm__contact {
+      font-family: var(--font-body);
+      font-size: 0.77rem;
+      color: var(--bone-dim);
+      text-align: center;
+      line-height: 1.6;
+    }
+
+    .confirm__contact a {
+      color: var(--bone);
+      text-decoration: underline;
+      text-decoration-color: var(--ember);
+    }
+
+    /* ── Modal footer ── */
+    .modal__footer {
+      padding: 1.1rem 1.5rem;
+      border-top: 1px solid var(--line);
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 1rem;
+      background: var(--char);
+    }
+
+    .btn-ghost-sm {
+      background: none;
+      border: 1px solid rgba(241, 230, 210, 0.18);
+      color: var(--bone-dim);
+      padding: 0.6rem 1.1rem;
+      font-family: var(--font-body);
+      font-size: 0.75rem;
+      font-weight: 600;
+      letter-spacing: 0.09em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: border-color 0.16s, color 0.16s;
+    }
+
+    .btn-ghost-sm:hover { border-color: var(--bone-dim); color: var(--bone); }
+
+    .btn-ember-lg {
+      background: var(--ember);
+      color: var(--bone);
+      border: none;
+      padding: 0.75rem 1.75rem;
+      font-family: var(--font-body);
+      font-size: 0.8rem;
+      font-weight: 700;
+      letter-spacing: 0.1em;
+      text-transform: uppercase;
+      cursor: pointer;
+      transition: background 0.16s;
+    }
+
+    .btn-ember-lg:hover { background: var(--brick); }
+    .btn-ember-lg:disabled { opacity: 0.38; cursor: not-allowed; }
+
+    /* ================================================================
+       MODAL: MOBILE RESPONSIVENESS
+    ================================================================ */
+    @media (max-width: 540px) {
+      /* Slide up from bottom on small screens */
+      .modal-overlay {
+        padding: 0;
+        align-items: flex-end;
+      }
+
+      /* Modal fills most of screen height; body scrolls inside */
+      .modal {
+        max-height: calc(100svh - 3rem);
+        max-height: calc(100vh  - 3rem);
+        display: flex;
+        flex-direction: column;
+        border-radius: 0;
+      }
+
+      .modal__body {
+        flex: 1 1 auto;
+        overflow-y: auto;
+        -webkit-overflow-scrolling: touch;
+        min-height: 0; /* required for flex overflow */
+      }
+
+      /* Larger touch targets for steppers */
+      .stepper__btn   { width: 44px; height: 44px; font-size: 1.2rem; }
+      .stepper__count { height: 44px; min-height: 44px; }
+
+      /* Item row: stack info above price+stepper on very tight screens */
+      .item-row { flex-wrap: wrap; }
+      .item-row__info { width: 100%; margin-bottom: 0.25rem; }
+
+      /* Hide progress labels: dots + dividers alone are enough */
+      .modal__prog-label { display: none; }
+
+      /* Tighten modal header/footer padding */
+      .modal__header  { padding: 1rem 1.1rem; }
+      .modal__footer  { padding: 1rem 1.1rem; }
+      .modal__body    { padding: 1.25rem 1.1rem 1rem; }
+    }
+
+    /* ================================================================
+       TOUCH TARGETS: general minimum 44 × 44 px
+    ================================================================ */
+    @media (pointer: coarse) {
+      .nav__hamburger              { width: 44px; height: 44px; }
+      .modal__close                { width: 44px; height: 44px; padding: 0; }
+      .visit__contact-link         { padding: 0.9rem 1rem; }
+      .footer__link                { padding: 0.35rem 0; }
+    }
+
+  </style>
+</head>
+<body>
+
+  <!-- Skip link for keyboard / screen-reader users -->
+  <a class="skip-link" href="#main">Skip to main content</a>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       NAV
+  ════════════════════════════════════════════════════════════════ -->
+  <header role="banner">
+    <nav class="nav" id="nav" aria-label="Main navigation">
+      <div class="container nav__inner">
+
+        <!-- Logo -->
+        <a href="#" class="nav__logo" aria-label="Hicks Bar-B-Q home">
+
+          <!-- Circular flame badge (typographic stand-in; replace with client asset) -->
+          <svg class="nav__badge" viewBox="0 0 40 40" fill="none"
+               xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <!-- Outer ring -->
+            <circle cx="20" cy="20" r="18.5" stroke="#d7542a" stroke-width="0.8"/>
+            <!-- Inner ring -->
+            <circle cx="20" cy="20" r="15.5" stroke="#d7542a" stroke-width="0.4" stroke-dasharray="1.5 2"/>
+            <!-- Flame path -->
+            <path d="M20 10 C18 13 16 14.5 17 17 C15.5 15.5 15 13.5 16 11 C14 13.5 13 16 14.5 18.5 C13 18 12 16.5 12.5 14.5 C11 17 11.5 20 14 22 C13 21.5 12.5 20.5 12.5 19.5 C11.5 21 12 23.5 14.5 25 C13 25.5 12 24.5 11.5 23.5 C12 26 14.5 28 18 28.5 C16.5 27.5 16 26.5 16.5 25 C17 26.5 18 27.5 19.5 27.5 C18.5 26.5 18.5 25 19.5 24 C20.5 25 20.5 26.5 19.5 27.5 C21 27.5 22 26.5 22.5 25 C23 26.5 22.5 27.5 21 28.5 C24.5 28 27 26 27.5 23.5 C27 24.5 26 25.5 24.5 25 C27 23.5 27.5 21 26.5 19.5 C26.5 20.5 26 21.5 25 22 C27.5 20 28 17 26.5 14.5 C27 16.5 26 18 24.5 18.5 C26 16 25 13.5 23 11 C24 13.5 23.5 15.5 22 17 C23 14.5 21 13 20 10Z"
+                  fill="#d7542a" opacity="0.85"/>
+            <!-- HICKS text -->
+            <text x="20" y="34" text-anchor="middle"
+                  fill="#a7977f" font-family="'Hanken Grotesk', sans-serif"
+                  font-size="3.8" letter-spacing="1.2" font-weight="500">EST. 1975</text>
+          </svg>
+
+          <div class="nav__wordmark" aria-hidden="true">
+            <span class="nav__wordmark-hicks">Hicks</span>
+            <span class="nav__wordmark-bbq">Bar · B · Q</span>
+          </div>
+        </a>
+
+        <!-- Desktop navigation links -->
+        <ul class="nav__links" role="list">
+          <li><a href="#story">Since 1975</a></li>
+          <li><a href="#menu">Menu</a></li>
+          <li><a href="#preorder">Preorder</a></li>
+          <li><a href="#visit">Visit</a></li>
+        </ul>
+
+        <!-- Desktop CTA -->
+        <div class="nav__cta">
+          <a href="#preorder" class="btn btn-ember">Start a Preorder</a>
+        </div>
+
+        <!-- Mobile hamburger button -->
+        <button class="nav__hamburger"
+                aria-expanded="false"
+                aria-controls="mobile-menu"
+                aria-label="Open navigation menu">
+          <span></span>
+          <span></span>
+          <span></span>
+        </button>
+
+      </div>
+    </nav>
+
+    <!-- Mobile menu panel -->
+    <div class="nav__mobile" id="mobile-menu" role="dialog" aria-label="Navigation menu" aria-hidden="true">
+      <a href="#story" class="nav__mobile-link">Since 1975</a>
+      <a href="#menu"  class="nav__mobile-link">Menu</a>
+      <a href="#preorder" class="nav__mobile-link">Preorder</a>
+      <a href="#visit" class="nav__mobile-link">Visit</a>
+      <a href="#preorder" class="btn btn-ember nav__mobile-cta">Start a Preorder</a>
+    </div>
+  </header>
+
+  <!-- ════════════════════════════════════════════════════════════════
+       MAIN CONTENT
+  ════════════════════════════════════════════════════════════════ -->
+  <main id="main">
+
+    <!-- ══ HERO ═══════════════════════════════════════════════════ -->
+    <section class="hero" aria-labelledby="hero-wordmark">
+
+      <!-- Photo layer -->
+      <div class="hero__photo">
+        <img src="assets/hero.jpg"
+             alt="Slabs of ribs and meat smoking over an open fire pit at Hicks Bar-B-Q, Northport, Alabama"
+             loading="eager" fetchpriority="high">
+      </div>
+
+      <!-- Gradient overlay -->
+      <div class="hero__gradient" aria-hidden="true"></div>
+
+      <!-- Content -->
+      <div class="hero__content">
+        <div class="container">
+
+          <!-- Wordmark: h1 for page title / screen reader hierarchy -->
+          <h1 class="hero__wordmark" id="hero-wordmark">
+            <span class="hero__hicks">Hicks</span>
+            <span class="hero__bbq-box">Bar &middot; B &middot; Q</span>
+          </h1>
+
+          <!-- Dateline -->
+          <p class="hero__location">
+            Pit Bar-B-Q &nbsp;&middot;&nbsp; Northport, Alabama &nbsp;&middot;&nbsp; Est.&nbsp;1975
+          </p>
+
+          <!-- Real tagline (client's own words) -->
+          <p class="hero__tagline">"Good food. Good people. Great memories."</p>
+
+          <!-- CTAs -->
+          <div class="hero__ctas">
+            <a href="#preorder" class="btn btn-ember">Start a Preorder</a>
+            <a href="#menu"     class="btn btn-ghost">See the Menu</a>
+          </div>
+
+        </div>
+      </div>
+
+      <!-- Scroll indicator -->
+      <div class="hero__scroll" aria-hidden="true">
+        <div class="hero__scroll-line"></div>
+      </div>
+
+    </section>
+
+    <!-- ══ STORY: "SINCE 1975" ══════════════════════════════════════ -->
+    <section class="story" id="story" aria-labelledby="story-headline">
+      <div class="container">
+        <div class="story__grid">
+
+          <!-- Photo column -->
+          <div class="story__photo-col">
+            <div class="story__photo-wrap">
+
+                <img src="assets/sign.jpg"
+                   alt="The Hicks BBQ Est. 1975 sign, weathered and bold on the side of the building in Northport, Alabama"
+                   loading="lazy">
+
+              <!-- Heritage year stamp -->
+              <div class="story__year-stamp" aria-hidden="true">
+                Est. 1975<br>Highway 43
+              </div>
+
+            </div>
+          </div>
+
+          <!-- Text column -->
+          <div class="story__text-col">
+
+            <div class="story__eyebrow" aria-hidden="true">
+              <span class="story__eyebrow-line"></span>
+              Since 1975
+            </div>
+
+            <h2 class="story__headline" id="story-headline">
+              Same pit. Same Highway 43.<br>Half a century.
+            </h2>
+
+            <div class="story__body">
+              <p>
+                Fifty years on the same stretch of road, the same cinder-block building,
+                the same hand-painted sign. Pork <em>hand-chopped every morning</em> before the
+                window opens. Sauce, slaw, and beans made from scratch. Nothing shipped in.
+                Nothing on shortcuts.
+              </p>
+              <p>
+                Hicks has been family-run since 1975, no franchise, no second location,
+                just the original spot on Highway 43 in Northport. When people drive in
+                from across the county, that's what they're coming for.
+              </p>
+            </div>
+
+            <!-- Heritage markers -->
+            <div class="story__markers" role="list" aria-label="Heritage highlights">
+              <div class="story__marker" role="listitem">
+                <div class="story__marker-label">Est.</div>
+                <div class="story__marker-value">1975<br>Northport, AL</div>
+              </div>
+              <div class="story__marker" role="listitem">
+                <div class="story__marker-label">Pork</div>
+                <div class="story__marker-value">Hand-chopped<br>every morning</div>
+              </div>
+              <div class="story__marker" role="listitem">
+                <div class="story__marker-label">Homemade</div>
+                <div class="story__marker-value">Sauce, slaw<br>&amp; beans</div>
+              </div>
+            </div>
+
+            <!-- Pull quote -->
+            <p class="story__pull">
+              "Good food. Good people. Great memories."
+            </p>
+
+          </div><!-- /text col -->
+
+        </div><!-- /grid -->
+      </div><!-- /container -->
+    </section>
+
+    <!-- ══ MENU ═══════════════════════════════════════════════════════ -->
+    <section class="menu" id="menu" aria-labelledby="menu-heading">
+      <div class="container">
+
+        <!-- Header -->
+        <div class="menu__header">
+          <div class="menu__eyebrow" aria-hidden="true">
+            <span class="menu__eyebrow-line"></span>
+            The Menu
+            <span class="menu__eyebrow-line"></span>
+          </div>
+          <h2 class="menu__heading" id="menu-heading">Made fresh. Sold out daily.</h2>
+          <p class="menu__subhead">Pork hand-chopped every morning. Sauce on the side.</p>
+        </div>
+
+        <!-- Tab bar -->
+        <div class="menu__tabs-wrap">
+          <div class="menu__tabs" role="tablist" aria-label="Menu categories">
+            <button class="menu__tab" role="tab" aria-selected="true"
+                    aria-controls="panel-sandwiches" id="tab-sandwiches">Sandwiches</button>
+            <button class="menu__tab" role="tab" aria-selected="false"
+                    aria-controls="panel-plates" id="tab-plates">Plates</button>
+            <button class="menu__tab" role="tab" aria-selected="false"
+                    aria-controls="panel-sides" id="tab-sides">Sides &amp; Fixins</button>
+            <button class="menu__tab" role="tab" aria-selected="false"
+                    aria-controls="panel-pound" id="tab-pound">By the Pound</button>
+            <button class="menu__tab" role="tab" aria-selected="false"
+                    aria-controls="panel-new" id="tab-new">
+              New <span class="menu__tab-dot" aria-label="New items"></span>
+            </button>
+          </div>
+        </div>
+
+        <!-- ── Sandwiches ────────────────────────────────────────── -->
+        <div class="menu__panel active" id="panel-sandwiches"
+             role="tabpanel" aria-labelledby="tab-sandwiches" tabindex="0">
+          <div class="menu__browse">
+            <nav class="menu__list-col" aria-label="Sandwich items">
+              <div class="menu__list-scroll">
+                <ul class="menu__list">
+                  <li><button type="button" class="menu__list-item is-active" data-menu-detail="sw-pork">Pork</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="sw-chicken">Chicken</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="sw-hamburger">Hamburger</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="sw-cheeseburger">Cheeseburger</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="sw-mike-b">Mike B. Burger</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="sw-rib">Rib</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="sw-ham">Ham</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="sw-ham-cheese">Ham &amp; Cheese</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="sw-steak">Steak Sandwich</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="sw-grilled-cheese">Grilled Cheese</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="sw-hot-dog">Hot Dog</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="sw-corn-dog">Corn Dog</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="sw-chicken-finger">Chicken Finger</button></li>
+                </ul>
+              </div>
+            </nav>
+            <div class="menu__detail-col">
+              <article class="menu__detail is-active" id="sw-pork">
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Pork</h3>
+                <p class="menu__detail-desc">Hand-chopped pit pork on a soft bun. Sauce on the side. Add it when you're ready.</p>
+                <div class="menu__detail-prices">
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Regular</span><span class="menu__detail-price-value">$4.75</span></div>
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Large</span><span class="menu__detail-price-value is-muted">$5.75</span></div>
+                </div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="sw-chicken" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Chicken</h3>
+                <p class="menu__detail-desc">Slow-cooked pulled chicken on a bun. Light dressing, sauce on the side.</p>
+                <div class="menu__detail-prices">
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Regular</span><span class="menu__detail-price-value">$5.60</span></div>
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Large</span><span class="menu__detail-price-value is-muted">$6.10</span></div>
+                </div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="sw-hamburger" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Hamburger</h3>
+                <p class="menu__detail-desc">Fresh-ground burger, simply built. A Hicks staple on Highway 43.</p>
+                <div class="menu__detail-prices">
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Regular</span><span class="menu__detail-price-value">$4.25</span></div>
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Large</span><span class="menu__detail-price-value is-muted">$5.25</span></div>
+                </div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="sw-cheeseburger" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <img class="menu__detail-img" src="assets/menu/cheeseburger.jpg" alt="Cheeseburger" loading="lazy">
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Cheeseburger</h3>
+                <p class="menu__detail-desc">Same fresh burger with melted cheese on top.</p>
+                <div class="menu__detail-prices">
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Regular</span><span class="menu__detail-price-value">$4.75</span></div>
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Large</span><span class="menu__detail-price-value is-muted">$5.75</span></div>
+                </div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="sw-mike-b" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <img class="menu__detail-img" src="assets/menu/mikebburger.jpg" alt="Mike B. Burger" loading="lazy">
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Mike B. Burger</h3>
+                <p class="menu__detail-desc">The big one, loaded and built for a serious appetite.</p>
+                <div class="menu__detail-prices">
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Regular</span><span class="menu__detail-price-value">$7.25</span></div>
+                </div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="sw-rib" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Rib</h3>
+                <p class="menu__detail-desc">A full rib on the bun. Messy in the best way. Sauce on the side.</p>
+                <div class="menu__detail-prices">
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Regular</span><span class="menu__detail-price-value">$9.00</span></div>
+                </div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="sw-ham" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Ham</h3>
+                <p class="menu__detail-desc">Thick-cut ham, straight off the line.</p>
+                <div class="menu__detail-prices">
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Regular</span><span class="menu__detail-price-value">$4.50</span></div>
+                </div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="sw-ham-cheese" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Ham &amp; Cheese</h3>
+                <p class="menu__detail-desc">Ham with melted cheese. Simple and solid.</p>
+                <div class="menu__detail-prices">
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Regular</span><span class="menu__detail-price-value">$5.50</span></div>
+                </div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="sw-steak" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Steak Sandwich</h3>
+                <p class="menu__detail-desc">Marinated steak on a bun. Sauce on the side.</p>
+                <div class="menu__detail-prices">
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Regular</span><span class="menu__detail-price-value">$5.00</span></div>
+                </div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="sw-grilled-cheese" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Grilled Cheese</h3>
+                <p class="menu__detail-desc">Melty cheese on griddled bread.</p>
+                <div class="menu__detail-prices">
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Regular</span><span class="menu__detail-price-value">$3.50</span></div>
+                </div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="sw-hot-dog" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Hot Dog</h3>
+                <p class="menu__detail-desc">All-beef hot dog, grilled to order.</p>
+                <div class="menu__detail-prices">
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Regular</span><span class="menu__detail-price-value">$3.50</span></div>
+                </div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="sw-corn-dog" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Corn Dog</h3>
+                <p class="menu__detail-desc">Batter-dipped and fried golden.</p>
+                <div class="menu__detail-prices">
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Regular</span><span class="menu__detail-price-value">$5.25</span></div>
+                </div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="sw-chicken-finger" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Chicken Finger</h3>
+                <p class="menu__detail-desc">Crispy chicken finger on a bun.</p>
+                <div class="menu__detail-prices">
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Regular</span><span class="menu__detail-price-value">$3.50</span></div>
+                </div>
+                </div>
+              </div>
+            </article>
+            </div>
+          </div>
+        </div>
+        <!-- ── Plates ─────────────────────────────────────────────── -->
+        <div class="menu__panel" id="panel-plates"
+             role="tabpanel" aria-labelledby="tab-plates" tabindex="0">
+          <p class="menu__panel-note">All plates include 2 sides and bread &nbsp;·&nbsp; Sauce on the side</p>
+          <div class="menu__browse">
+            <nav class="menu__list-col" aria-label="Plate items">
+              <div class="menu__list-scroll">
+                <ul class="menu__list">
+                  <li><button type="button" class="menu__list-item is-active" data-menu-detail="pl-pork">Pork Plate</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="pl-chicken-bbq">Chicken BBQ Plate</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="pl-finger-fries">Chicken Finger &amp; Fries</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="pl-finger">Chicken Finger Plate</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="pl-rib">Rib Plate</button></li>
+                </ul>
+              </div>
+            </nav>
+            <div class="menu__detail-col">
+              <article class="menu__detail is-active" id="pl-pork">
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Pork Plate</h3>
+                <p class="menu__detail-desc">Hand-chopped pork with two homemade sides and bread. Sauce on the side.</p>
+                <div class="menu__detail-prices"><div class="menu__detail-price"><span class="menu__detail-price-label">Plate</span><span class="menu__detail-price-value">$12.50</span></div></div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="pl-chicken-bbq" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Chicken BBQ Plate</h3>
+                <p class="menu__detail-desc">Pulled chicken BBQ with two sides and bread. Sauce on the side.</p>
+                <div class="menu__detail-prices"><div class="menu__detail-price"><span class="menu__detail-price-label">Plate</span><span class="menu__detail-price-value">$13.00</span></div></div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="pl-finger-fries" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Chicken Finger &amp; Fries</h3>
+                <p class="menu__detail-desc">Crispy chicken fingers with a side of fries.</p>
+                <div class="menu__detail-prices"><div class="menu__detail-price"><span class="menu__detail-price-label">Plate</span><span class="menu__detail-price-value">$10.00</span></div></div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="pl-finger" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Chicken Finger Plate</h3>
+                <p class="menu__detail-desc">Chicken fingers with two homemade sides and bread.</p>
+                <div class="menu__detail-prices"><div class="menu__detail-price"><span class="menu__detail-price-label">Plate</span><span class="menu__detail-price-value">$13.00</span></div></div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="pl-rib" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Rib Plate</h3>
+                <p class="menu__detail-desc">Pit ribs with two sides and bread. Sauce on the side.</p>
+                <div class="menu__detail-prices"><div class="menu__detail-price"><span class="menu__detail-price-label">Plate</span><span class="menu__detail-price-value">$14.00</span></div></div>
+                </div>
+              </div>
+            </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── Sides & Fixins ─────────────────────────────────────── -->
+        <div class="menu__panel" id="panel-sides"
+             role="tabpanel" aria-labelledby="tab-sides" tabindex="0">
+          <div class="menu__browse">
+            <nav class="menu__list-col" aria-label="Sides and fixins">
+              <div class="menu__list-scroll">
+                <p class="menu__subsection">Homemade Sides</p>
+                <ul class="menu__list">
+                  <li><button type="button" class="menu__list-item is-active" data-menu-detail="sd-potato">Potato Salad</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="sd-coleslaw">Coleslaw</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="sd-beans">Baked Beans</button></li>
+                </ul>
+                <p class="menu__subsection">Extras &amp; Sides</p>
+                <ul class="menu__list">
+                  <li><button type="button" class="menu__list-item" data-menu-detail="sd-fingers">Chicken Fingers</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="sd-rings">Onion Rings</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="sd-fries">French Fries</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="sd-chips">Chips</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="sd-bbq-sauce">BBQ Sauce</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="sd-extra-sauce">Extra Sauce</button></li>
+                </ul>
+              </div>
+            </nav>
+            <div class="menu__detail-col">
+              <article class="menu__detail is-active" id="sd-potato">
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Potato Salad</h3>
+                <p class="menu__detail-desc">Homemade potato salad, made fresh in-house. A Hicks plate staple.</p>
+                <div class="menu__detail-prices">
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Regular</span><span class="menu__detail-price-value">$4.00</span></div>
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Pint</span><span class="menu__detail-price-value is-muted">$6.50</span></div>
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Gallon</span><span class="menu__detail-price-value is-muted">$40.00</span></div>
+                </div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="sd-coleslaw" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Coleslaw</h3>
+                <p class="menu__detail-desc">Creamy homemade coleslaw. Cool alongside hot pork.</p>
+                <div class="menu__detail-prices">
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Regular</span><span class="menu__detail-price-value">$4.00</span></div>
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Pint</span><span class="menu__detail-price-value is-muted">$6.50</span></div>
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Gallon</span><span class="menu__detail-price-value is-muted">$40.00</span></div>
+                </div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="sd-beans" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Baked Beans</h3>
+                <p class="menu__detail-desc">Slow-simmered baked beans, sweet and smoky.</p>
+                <div class="menu__detail-prices">
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Regular</span><span class="menu__detail-price-value">$4.00</span></div>
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Pint</span><span class="menu__detail-price-value is-muted">$6.50</span></div>
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Gallon</span><span class="menu__detail-price-value is-muted">$40.00</span></div>
+                </div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="sd-fingers" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Chicken Fingers</h3>
+                <p class="menu__detail-desc">Crispy chicken fingers, fried to order.</p>
+                <div class="menu__detail-prices"><div class="menu__detail-price"><span class="menu__detail-price-label">Order</span><span class="menu__detail-price-value">$5.75</span></div></div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="sd-rings" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Onion Rings</h3>
+                <p class="menu__detail-desc">Beer-battered onion rings, hot and crunchy.</p>
+                <div class="menu__detail-prices"><div class="menu__detail-price"><span class="menu__detail-price-label">Order</span><span class="menu__detail-price-value">$5.00</span></div></div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="sd-fries" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">French Fries</h3>
+                <p class="menu__detail-desc">Classic fries, salted and served hot.</p>
+                <div class="menu__detail-prices"><div class="menu__detail-price"><span class="menu__detail-price-label">Order</span><span class="menu__detail-price-value">$4.00</span></div></div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="sd-chips" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Chips</h3>
+                <p class="menu__detail-desc">Bag of chips on the side.</p>
+                <div class="menu__detail-prices"><div class="menu__detail-price"><span class="menu__detail-price-label">Bag</span><span class="menu__detail-price-value">$1.00</span></div></div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="sd-bbq-sauce" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">BBQ Sauce</h3>
+                <p class="menu__detail-desc">Hicks BBQ sauce to go. Available in 2oz, 4oz, and 10oz.</p>
+                <div class="menu__detail-prices">
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">2oz</span><span class="menu__detail-price-value">$0.75</span></div>
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">4oz</span><span class="menu__detail-price-value is-muted">$1.50</span></div>
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">10oz</span><span class="menu__detail-price-value is-muted">$4.00</span></div>
+                </div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="sd-extra-sauce" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Extra Sauce</h3>
+                <p class="menu__detail-desc">An extra side of sauce for your plate or sandwich.</p>
+                <div class="menu__detail-prices"><div class="menu__detail-price"><span class="menu__detail-price-label">Side</span><span class="menu__detail-price-value">$0.75</span></div></div>
+                </div>
+              </div>
+            </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── By the Pound ────────────────────────────────────────── -->
+        <div class="menu__panel" id="panel-pound"
+             role="tabpanel" aria-labelledby="tab-pound" tabindex="0">
+          <p class="menu__panel-note">1 lb of chopped pork makes about 6 small BBQ sandwiches &nbsp;·&nbsp; Sauce on the side</p>
+          <div class="menu__browse">
+            <nav class="menu__list-col" aria-label="By the pound items">
+              <div class="menu__list-scroll">
+                <ul class="menu__list">
+                  <li><button type="button" class="menu__list-item is-active" data-menu-detail="lb-chopped">Chopped Pork</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="lb-sliced">Sliced Pork</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="lb-ribs">Ribs</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="lb-chicken">Chicken</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="lb-slab">Slab of Ribs</button></li>
+                </ul>
+              </div>
+            </nav>
+            <div class="menu__detail-col">
+              <article class="menu__detail is-active" id="lb-chopped">
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Chopped Pork</h3>
+                <p class="menu__detail-desc">Hand-chopped pit pork by the pound. About six small sandwiches per pound.</p>
+                <div class="menu__detail-prices">
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Half lb</span><span class="menu__detail-price-value">$9.50</span></div>
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Whole lb</span><span class="menu__detail-price-value is-muted">$15.50</span></div>
+                </div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="lb-sliced" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Sliced Pork</h3>
+                <p class="menu__detail-desc">Sliced pit pork to take home. Sauce on the side.</p>
+                <div class="menu__detail-prices">
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Half lb</span><span class="menu__detail-price-value">$9.75</span></div>
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Whole lb</span><span class="menu__detail-price-value is-muted">$15.75</span></div>
+                </div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="lb-ribs" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Ribs</h3>
+                <p class="menu__detail-desc">Pit ribs by the pound. Perfect for feeding a crowd.</p>
+                <div class="menu__detail-prices">
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Half lb</span><span class="menu__detail-price-value">$9.50</span></div>
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Whole lb</span><span class="menu__detail-price-value is-muted">$15.50</span></div>
+                </div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="lb-chicken" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Chicken</h3>
+                <p class="menu__detail-desc">Pulled chicken BBQ by the pound.</p>
+                <div class="menu__detail-prices">
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Half lb</span><span class="menu__detail-price-value">$6.50</span></div>
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Whole lb</span><span class="menu__detail-price-value is-muted">$13.00</span></div>
+                </div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="lb-slab" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Slab of Ribs</h3>
+                <p class="menu__detail-desc">A full slab of pit ribs. The centerpiece for game day.</p>
+                <div class="menu__detail-prices"><div class="menu__detail-price"><span class="menu__detail-price-label">Slab</span><span class="menu__detail-price-value">$29.00</span></div></div>
+                </div>
+              </div>
+            </article>
+            </div>
+          </div>
+        </div>
+
+        <!-- ── New ───────────────────────────────────────────────── -->
+        <div class="menu__panel" id="panel-new"
+             role="tabpanel" aria-labelledby="tab-new" tabindex="0">
+          <div class="menu__browse">
+            <nav class="menu__list-col" aria-label="New menu items">
+              <div class="menu__list-scroll">
+                <ul class="menu__list">
+                  <li><button type="button" class="menu__list-item is-active" data-menu-detail="nw-nachos">Loaded Nachos</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="nw-fries">Loaded Fries</button></li>
+                  <li><button type="button" class="menu__list-item" data-menu-detail="nw-cheese-fries">Cheese Fries</button></li>
+                </ul>
+              </div>
+            </nav>
+            <div class="menu__detail-col">
+              <article class="menu__detail is-active" id="nw-nachos">
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Loaded Nachos</h3>
+                <p class="menu__detail-desc">Chips loaded with pork, cheese, and fixins. A new Hicks favorite.</p>
+                <div class="menu__detail-prices">
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Small</span><span class="menu__detail-price-value">$9.00</span></div>
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Large</span><span class="menu__detail-price-value is-muted">$16.00</span></div>
+                </div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="nw-fries" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Loaded Fries</h3>
+                <p class="menu__detail-desc">Fries piled with chopped pork, cheese, and sauce on request.</p>
+                <div class="menu__detail-prices">
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Small</span><span class="menu__detail-price-value">$9.00</span></div>
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Large</span><span class="menu__detail-price-value is-muted">$16.00</span></div>
+                </div>
+                </div>
+              </div>
+            </article>
+              <article class="menu__detail" id="nw-cheese-fries" hidden>
+              <div class="menu__detail-layout">
+                <div class="menu__detail-media">
+                  <div class="menu__detail-skeleton" aria-hidden="true"></div>
+                </div>
+                <div class="menu__detail-body">
+                  <h3 class="menu__detail-title">Cheese Fries</h3>
+                <p class="menu__detail-desc">Hot fries with melted cheese. Simple and satisfying.</p>
+                <div class="menu__detail-prices">
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Small</span><span class="menu__detail-price-value">$6.50</span></div>
+                  <div class="menu__detail-price"><span class="menu__detail-price-label">Large</span><span class="menu__detail-price-value is-muted">$12.00</span></div>
+                </div>
+                </div>
+              </div>
+            </article>
+            </div>
+          </div>
+        </div>
+
+      </div><!-- /container -->
+    </section>
+
+    <!-- ══ PREORDER ══════════════════════════════════════════════════ -->
+    <section id="preorder" class="preorder">
+
+      <!-- Photo accent strip -->
+      <div class="preorder__photo-strip">
+        <img src="assets/pit-fire.jpg" alt="Smoke rising from the pit" loading="lazy">
+      </div>
+
+      <!-- Main content -->
+      <div class="preorder__body">
+
+        <!-- Left: copy + CTA -->
+        <div>
+          <p class="preorder__eyebrow">Reserve Ahead</p>
+          <h2 class="preorder__headline">Skip the Line.<br><em>Your order waits.</em></h2>
+          <p class="preorder__body-copy">
+            Holidays, game days, and busy weekends, <strong>Hicks sells out.</strong> When they're gone,
+            they're gone. Preorder your pork, ribs, and sides ahead of time and your order will be packed
+            and waiting when you pull up. No line. No phone tag. Just show up and eat.
+          </p>
+          <div class="preorder__cta-row">
+            <button class="btn btn-ember" id="open-preorder">Start Your Preorder</button>
+            <span class="preorder__slots-note">Limited slots per day</span>
+          </div>
+        </div>
+
+        <!-- Right: how it works card -->
+        <div class="preorder__steps-card">
+          <p class="preorder__steps-card-label">How it works</p>
+          <ol class="preorder__steps-list">
+            <li class="preorder__step-item">
+              <span class="preorder__step-num" aria-hidden="true">1</span>
+              <div class="preorder__step-text">
+                <strong>Choose your items</strong>
+                Pork by the pound, ribs by the slab, chicken, homemade sides, and sauce, with a running total as you go.
+              </div>
+            </li>
+            <li class="preorder__step-item">
+              <span class="preorder__step-num" aria-hidden="true">2</span>
+              <div class="preorder__step-text">
+                <strong>Pick your pickup time</strong>
+                Choose a day (Wed–Sat) and a pickup window that works for you.
+              </div>
+            </li>
+            <li class="preorder__step-item">
+              <span class="preorder__step-num" aria-hidden="true">3</span>
+              <div class="preorder__step-text">
+                <strong>Pay ahead</strong>
+                Secure your order with a card. Your slot is confirmed when payment goes through.
+              </div>
+            </li>
+            <li class="preorder__step-item">
+              <span class="preorder__step-num" aria-hidden="true">4</span>
+              <div class="preorder__step-text">
+                <strong>Show up and eat</strong>
+                Your order is packed and waiting. Skip the line, grab your food, go.
+                <div class="preorder__slots-availability" aria-live="polite">
+                  <div class="preorder__slots-track"
+                       id="slots-progress"
+                       role="progressbar"
+                       aria-label="Preorder slots remaining"
+                       aria-valuemin="0"
+                       aria-valuemax="12"
+                       aria-valuenow="11">
+                    <div class="preorder__slots-fill" id="slots-bar-fill"></div>
+                  </div>
+                  <p class="preorder__slots-msg">
+                    <strong data-slots-count>11</strong> remaining today!
+                  </p>
+                </div>
+              </div>
+            </li>
+          </ol>
+        </div>
+
+      </div><!-- /preorder__body -->
+    </section>
+
+
+    <!-- ══ PREORDER MODAL ════════════════════════════════════════════ -->
+    <div class="modal-overlay" id="preorder-modal" role="dialog" aria-modal="true"
+         aria-labelledby="modal-title" aria-hidden="true">
+      <div class="modal">
+
+        <!-- Header -->
+        <div class="modal__header">
+          <span class="modal__title" id="modal-title">Preorder: Hicks Bar-B-Q</span>
+          <button class="modal__close" id="close-preorder" aria-label="Close preorder">✕</button>
+        </div>
+
+        <!-- Step progress -->
+        <div class="modal__progress" aria-label="Preorder steps">
+          <div class="modal__prog-step active" data-step="1">
+            <div class="modal__prog-dot">1</div>
+            <span class="modal__prog-label">Items</span>
+          </div>
+          <div class="modal__prog-step" data-step="2">
+            <div class="modal__prog-dot">2</div>
+            <span class="modal__prog-label">Pickup</span>
+          </div>
+          <div class="modal__prog-step" data-step="3">
+            <div class="modal__prog-dot">3</div>
+            <span class="modal__prog-label">Payment</span>
+          </div>
+          <div class="modal__prog-step" data-step="4">
+            <div class="modal__prog-dot">4</div>
+            <span class="modal__prog-label">Confirm</span>
+          </div>
+        </div>
+
+        <!-- Body -->
+        <div class="modal__body">
+
+          <!-- ── Panel 1: Item Picker ── -->
+          <div class="modal__panel active" id="panel-1">
+            <div class="item-picker__list">
+
+              <div class="item-row" data-item="pork" data-price="15.50">
+                <div class="item-row__info">
+                  <div class="item-row__name">Chopped Pork</div>
+                  <div class="item-row__detail">Hand-chopped daily, by the pound</div>
+                </div>
+                <div class="item-row__price">$15.50 <span class="item-row__price-unit">/lb</span></div>
+                <div class="stepper" role="group" aria-label="Chopped Pork quantity">
+                  <button class="stepper__btn" data-action="dec" aria-label="Remove one pound of Chopped Pork">−</button>
+                  <div class="stepper__count" aria-live="polite" aria-atomic="true">0</div>
+                  <button class="stepper__btn" data-action="inc" aria-label="Add one pound of Chopped Pork">+</button>
+                </div>
+              </div>
+
+              <div class="item-row" data-item="ribs" data-price="29.00">
+                <div class="item-row__info">
+                  <div class="item-row__name">Slab of Ribs</div>
+                  <div class="item-row__detail">Full slab</div>
+                </div>
+                <div class="item-row__price">$29.00</div>
+                <div class="stepper" role="group" aria-label="Slab of Ribs quantity">
+                  <button class="stepper__btn" data-action="dec" aria-label="Remove one Slab of Ribs">−</button>
+                  <div class="stepper__count" aria-live="polite" aria-atomic="true">0</div>
+                  <button class="stepper__btn" data-action="inc" aria-label="Add one Slab of Ribs">+</button>
+                </div>
+              </div>
+
+              <div class="item-row" data-item="chicken" data-price="13.00">
+                <div class="item-row__info">
+                  <div class="item-row__name">Smoked Chicken</div>
+                  <div class="item-row__detail">Whole chicken</div>
+                </div>
+                <div class="item-row__price">$13.00</div>
+                <div class="stepper" role="group" aria-label="Smoked Chicken quantity">
+                  <button class="stepper__btn" data-action="dec" aria-label="Remove one Smoked Chicken">−</button>
+                  <div class="stepper__count" aria-live="polite" aria-atomic="true">0</div>
+                  <button class="stepper__btn" data-action="inc" aria-label="Add one Smoked Chicken">+</button>
+                </div>
+              </div>
+
+              <div class="item-row" data-item="potato-salad" data-price="6.50">
+                <div class="item-row__info">
+                  <div class="item-row__name">Potato Salad</div>
+                  <div class="item-row__detail">Homemade, by the pint</div>
+                </div>
+                <div class="item-row__price">$6.50 <span class="item-row__price-unit">/pt</span></div>
+                <div class="stepper" role="group" aria-label="Potato Salad quantity">
+                  <button class="stepper__btn" data-action="dec" aria-label="Remove one pint of Potato Salad">−</button>
+                  <div class="stepper__count" aria-live="polite" aria-atomic="true">0</div>
+                  <button class="stepper__btn" data-action="inc" aria-label="Add one pint of Potato Salad">+</button>
+                </div>
+              </div>
+
+              <div class="item-row" data-item="coleslaw" data-price="6.50">
+                <div class="item-row__info">
+                  <div class="item-row__name">Coleslaw</div>
+                  <div class="item-row__detail">Homemade, by the pint</div>
+                </div>
+                <div class="item-row__price">$6.50 <span class="item-row__price-unit">/pt</span></div>
+                <div class="stepper" role="group" aria-label="Coleslaw quantity">
+                  <button class="stepper__btn" data-action="dec" aria-label="Remove one pint of Coleslaw">−</button>
+                  <div class="stepper__count" aria-live="polite" aria-atomic="true">0</div>
+                  <button class="stepper__btn" data-action="inc" aria-label="Add one pint of Coleslaw">+</button>
+                </div>
+              </div>
+
+              <div class="item-row" data-item="beans" data-price="6.50">
+                <div class="item-row__info">
+                  <div class="item-row__name">Baked Beans</div>
+                  <div class="item-row__detail">Homemade, by the pint</div>
+                </div>
+                <div class="item-row__price">$6.50 <span class="item-row__price-unit">/pt</span></div>
+                <div class="stepper" role="group" aria-label="Baked Beans quantity">
+                  <button class="stepper__btn" data-action="dec" aria-label="Remove one pint of Baked Beans">−</button>
+                  <div class="stepper__count" aria-live="polite" aria-atomic="true">0</div>
+                  <button class="stepper__btn" data-action="inc" aria-label="Add one pint of Baked Beans">+</button>
+                </div>
+              </div>
+
+              <div class="item-row" data-item="sauce" data-price="4.00">
+                <div class="item-row__info">
+                  <div class="item-row__name">BBQ Sauce</div>
+                  <div class="item-row__detail">Homemade, 10 oz bottle</div>
+                </div>
+                <div class="item-row__price">$4.00</div>
+                <div class="stepper" role="group" aria-label="BBQ Sauce quantity">
+                  <button class="stepper__btn" data-action="dec" aria-label="Remove one BBQ Sauce">−</button>
+                  <div class="stepper__count" aria-live="polite" aria-atomic="true">0</div>
+                  <button class="stepper__btn" data-action="inc" aria-label="Add one BBQ Sauce">+</button>
+                </div>
+              </div>
+
+            </div><!-- /item-picker__list -->
+
+            <div class="item-picker__total-bar">
+              <span class="item-picker__total-label">Estimated Total</span>
+              <span class="item-picker__total-amt" id="running-total">$0.00</span>
+            </div>
+          </div><!-- /panel-1 -->
+
+          <!-- ── Panel 2: Pickup Details ── -->
+          <div class="modal__panel" id="panel-2">
+            <div class="form-row">
+              <div class="form-group">
+                <label class="form-label" for="pickup-day">Pickup Day</label>
+                <select class="form-select" id="pickup-day">
+                  <!-- Populated by JS -->
+                </select>
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="pickup-time">Pickup Window</label>
+                <select class="form-select" id="pickup-time">
+                  <!-- Populated by JS -->
+                </select>
+              </div>
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="customer-name">Your Name</label>
+              <input class="form-input" type="text" id="customer-name"
+                     placeholder="First and last name" autocomplete="name">
+            </div>
+            <div class="form-group">
+              <label class="form-label" for="customer-phone">Phone Number</label>
+              <input class="form-input" type="tel" id="customer-phone"
+                     placeholder="(205) 000-0000" autocomplete="tel">
+            </div>
+            <p class="form-hint">We'll use your number to confirm your order. No spam, ever.</p>
+          </div><!-- /panel-2 -->
+
+          <!-- ── Panel 3: Payment (demo) ── -->
+          <div class="modal__panel" id="panel-3">
+            <div class="payment__demo-notice" role="note">
+              <span class="payment__demo-icon">⚠</span>
+              <p class="payment__demo-text">
+                <strong>Demo only.</strong> No card is charged in this simulation.
+                Enter any test values to continue.
+              </p>
+            </div>
+
+            <div class="payment__summary">
+              <p class="payment__summary-title">Order Summary</p>
+              <ul class="payment__summary-items" id="payment-summary-items">
+                <!-- Populated by JS -->
+              </ul>
+              <div class="payment__summary-total">
+                <span class="payment__total-label">Total</span>
+                <span class="payment__total-amt" id="payment-total-display">$0.00</span>
+              </div>
+            </div>
+
+            <div class="form-group">
+              <label class="form-label" for="card-number">Card Number</label>
+              <input class="form-input" type="text" id="card-number"
+                     placeholder="4242 4242 4242 4242" maxlength="19" inputmode="numeric"
+                     autocomplete="cc-number">
+            </div>
+            <div class="card-row">
+              <div class="form-group">
+                <label class="form-label" for="card-expiry">Expiry</label>
+                <input class="form-input" type="text" id="card-expiry"
+                       placeholder="MM / YY" maxlength="7" inputmode="numeric"
+                       autocomplete="cc-exp">
+              </div>
+              <div class="form-group">
+                <label class="form-label" for="card-cvc">CVC</label>
+                <input class="form-input" type="text" id="card-cvc"
+                       placeholder="123" maxlength="4" inputmode="numeric"
+                       autocomplete="cc-csc">
+              </div>
+            </div>
+            <div class="stripe-badge">
+              <svg width="13" height="13" viewBox="0 0 13 13" fill="none" aria-hidden="true">
+                <rect x="0.75" y="3.75" width="11.5" height="8.5" rx="1" stroke="currentColor" stroke-width="1.1"/>
+                <path d="M0.75 6.75h11.5" stroke="currentColor" stroke-width="1.1"/>
+              </svg>
+              Powered by Stripe · Demo mode
+            </div>
+          </div><!-- /panel-3 -->
+
+          <!-- ── Panel 4: Confirmation ── -->
+          <div class="modal__panel" id="panel-4">
+            <div class="confirm__check" aria-hidden="true">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round">
+                <polyline points="20 6 9 17 4 12"></polyline>
+              </svg>
+            </div>
+            <h3 class="confirm__headline">Order Confirmed</h3>
+            <p class="confirm__sub">Your preorder is locked in. We'll see you then.</p>
+
+            <div class="confirm__card">
+              <div class="confirm__order-block">
+                <p class="confirm__order-label">Order Number</p>
+                <p class="confirm__order-num" id="confirm-order-num">-</p>
+              </div>
+              <div class="confirm__details">
+                <div class="confirm__detail-row">
+                  <span class="confirm__detail-label">Pickup</span>
+                  <span class="confirm__detail-val" id="confirm-pickup">-</span>
+                </div>
+                <div class="confirm__detail-row">
+                  <span class="confirm__detail-label">Name</span>
+                  <span class="confirm__detail-val" id="confirm-name">-</span>
+                </div>
+                <div class="confirm__detail-row">
+                  <span class="confirm__detail-label">Total Paid</span>
+                  <span class="confirm__detail-val" id="confirm-total">-</span>
+                </div>
+              </div>
+            </div>
+
+            <div class="confirm__slots-bar" aria-live="polite">
+              <div class="confirm__slots-pulse" aria-hidden="true"></div>
+              <p class="confirm__slots-text">
+                <strong data-slots-count>11</strong> remaining today.
+              </p>
+            </div>
+
+            <p class="confirm__contact">
+              Questions? Call us at
+              <a href="tel:+12053393678">(205) 339-3678</a>
+            </p>
+          </div><!-- /panel-4 -->
+
+        </div><!-- /modal__body -->
+
+        <!-- Footer -->
+        <div class="modal__footer">
+          <div>
+            <button class="btn-ghost-sm" id="modal-back" style="display:none;">← Back</button>
+          </div>
+          <button class="btn-ember-lg" id="modal-next" disabled>Next</button>
+        </div>
+
+      </div><!-- /modal -->
+    </div><!-- /modal-overlay -->
+
+
+    <!-- ══ GOOD TO KNOW ══════════════════════════════════════════════ -->
+    <section id="good-to-know" class="faq">
+      <div class="faq__container">
+
+        <div class="faq__header">
+          <p class="faq__eyebrow">Good to Know</p>
+          <h2 class="faq__headline">Before You Pull Up</h2>
+        </div>
+
+        <div class="faq__grid">
+
+          <div class="faq__item">
+            <p class="faq__num">01</p>
+            <h3 class="faq__question">Do you sell out?</h3>
+            <p class="faq__answer">Yes. On busy days Hicks can sell out well before closing.
+              Holidays, game days, and summer weekends go fast. Come early,
+              or lock in a preorder and skip the uncertainty altogether.</p>
+          </div>
+
+          <div class="faq__item">
+            <p class="faq__num">02</p>
+            <h3 class="faq__question">Is the pork really hand-chopped?</h3>
+            <p class="faq__answer">Every day, fresh. The sauce, coleslaw, and baked beans are
+              all made in-house too; nothing comes out of a bag or a can.
+              That's been true since 1975 and it hasn't changed.</p>
+          </div>
+
+          <div class="faq__item">
+            <p class="faq__num">03</p>
+            <h3 class="faq__question">Can I call my order in?</h3>
+            <p class="faq__answer">Yes. <a href="tel:+12053393678">(205) 339-3678</a>.
+              In-person orders get priority on busy days, so for guaranteed availability
+              a preorder is the safer bet. But yes, they pick up the phone.</p>
+          </div>
+
+          <div class="faq__item">
+            <p class="faq__num">04</p>
+            <h3 class="faq__question">Do you cater and do fundraisers?</h3>
+            <p class="faq__answer">Yes, both. Three days' notice is preferred for large orders.
+              One pound of chopped pork makes about six small BBQ sandwiches,
+              so it scales well for a crowd. Call to talk through the details.</p>
+          </div>
+
+          <div class="faq__item">
+            <p class="faq__num">05</p>
+            <h3 class="faq__question">What comes with a plate?</h3>
+            <p class="faq__answer">All plates include two sides and bread. Sauce comes on the side.
+              Your sides are potato salad, coleslaw, or baked beans,
+              all homemade, all made here.</p>
+          </div>
+
+          <div class="faq__item">
+            <p class="faq__num">06</p>
+            <h3 class="faq__question">What are your hours?</h3>
+            <p class="faq__answer">Wednesday through Friday, 11&nbsp;am – 7&nbsp;pm.
+              Saturday, 11&nbsp;am – 6&nbsp;pm. Closed Sunday through Tuesday.
+              On busy days Hicks can sell out before close, so come early or preorder.</p>
+          </div>
+
+        </div><!-- /faq__grid -->
+      </div><!-- /faq__container -->
+    </section>
+
+
+    <!-- ══ VISIT ══════════════════════════════════════════════════════ -->
+    <section id="visit" class="visit">
+      <div class="visit__container">
+
+        <!-- Left: info -->
+        <div class="visit__info-col">
+          <p class="visit__eyebrow">Visit</p>
+          <h2 class="visit__headline">4400 Highway 43&nbsp;N</h2>
+          <p class="visit__sub">Northport, Alabama 35473</p>
+
+          <p class="visit__hours-label">Hours</p>
+          <table class="visit__hours-table" aria-label="Business hours">
+            <tbody>
+              <tr>
+                <th scope="row">Wednesday – Friday</th>
+                <td>11&nbsp;am – 7&nbsp;pm</td>
+              </tr>
+              <tr>
+                <th scope="row">Saturday</th>
+                <td>11&nbsp;am – 6&nbsp;pm</td>
+              </tr>
+              <tr>
+                <th scope="row">Sunday – Tuesday</th>
+                <td class="closed">Closed</td>
+              </tr>
+            </tbody>
+          </table>
+          <p class="visit__hours-confirm">Hours subject to change; confirm on holidays.</p>
+
+          <div class="visit__sellout">
+            <p class="visit__sellout-text">
+              <strong>On busy days Hicks can sell out before close.</strong>
+              Come early, or lock in a preorder so your order is packed and waiting when you arrive.
+            </p>
+          </div>
+
+          <div class="visit__contacts">
+            <a href="tel:+12053393678" class="visit__contact-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                   stroke-linejoin="round" aria-hidden="true">
+                <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07
+                         A19.5 19.5 0 013.06 9.81 19.79 19.79 0 01.07 1.18 2 2
+                         0 012.06.01h3a2 2 0 012 1.72c.127.96.361 1.903.7
+                         2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27
+                         a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0
+                         0122 16.92z"></path>
+              </svg>
+              (205) 339-3678
+            </a>
+            <a href="https://facebook.com/HicksBarbecue" target="_blank"
+               rel="noopener noreferrer" class="visit__contact-link">
+              <svg width="16" height="16" viewBox="0 0 24 24" fill="none"
+                   stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                   stroke-linejoin="round" aria-hidden="true">
+                <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1
+                         1 0 011-1h3z"></path>
+              </svg>
+              Hicks Bar-B-Q on Facebook
+            </a>
+          </div>
+        </div>
+
+        <!-- Right: map -->
+        <div class="visit__map-col">
+          <div class="visit__map-wrap">
+            <iframe
+              src="https://maps.google.com/maps?q=4400+Highway+43+N+Northport+AL+35473&output=embed"
+              title="Hicks Bar-B-Q on Google Maps"
+              loading="lazy"
+              allowfullscreen
+              referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+          </div>
+          <div class="visit__directions">
+            <div class="visit__directions-address">
+              4400 Highway 43 N<br>Northport, AL 35473
+            </div>
+            <a href="https://maps.google.com/maps?q=4400+Highway+43+N+Northport+AL+35473"
+               target="_blank" rel="noopener noreferrer"
+               class="visit__directions-link">
+              Get Directions →
+            </a>
+          </div>
+        </div>
+
+      </div><!-- /visit__container -->
+    </section>
+
+  </main>
+
+
+  <!-- ════════════════════════════════════════════════════════════════
+       FOOTER
+  ════════════════════════════════════════════════════════════════ -->
+  <footer class="site-footer" role="contentinfo">
+
+    <div class="footer__main">
+
+      <!-- Col 1: Brand -->
+      <div class="footer__brand">
+        <a href="#" class="footer__logo" aria-label="Hicks Bar-B-Q, back to top">
+          <svg class="footer__badge" viewBox="0 0 40 40" fill="none"
+               xmlns="http://www.w3.org/2000/svg" aria-hidden="true" focusable="false">
+            <circle cx="20" cy="20" r="18.5" stroke="#d7542a" stroke-width="0.8"/>
+            <circle cx="20" cy="20" r="15.5" stroke="#d7542a" stroke-width="0.4" stroke-dasharray="1.5 2"/>
+            <path d="M20 10 C18 13 16 14.5 17 17 C15.5 15.5 15 13.5 16 11 C14 13.5 13 16 14.5 18.5 C13 18 12 16.5 12.5 14.5 C11 17 11.5 20 14 22 C13 21.5 12.5 20.5 12.5 19.5 C11.5 21 12 23.5 14.5 25 C13 25.5 12 24.5 11.5 23.5 C12 26 14.5 28 18 28.5 C16.5 27.5 16 26.5 16.5 25 C17 26.5 18 27.5 19.5 27.5 C18.5 26.5 18.5 25 19.5 24 C20.5 25 20.5 26.5 19.5 27.5 C21 27.5 22 26.5 22.5 25 C23 26.5 22.5 27.5 21 28.5 C24.5 28 27 26 27.5 23.5 C27 24.5 26 25.5 24.5 25 C27 23.5 27.5 21 26.5 19.5 C26.5 20.5 26 21.5 25 22 C27.5 20 28 17 26.5 14.5 C27 16.5 26 18 24.5 18.5 C26 16 25 13.5 23 11 C24 13.5 23.5 15.5 22 17 C23 14.5 21 13 20 10Z"
+                  fill="#d7542a" opacity="0.85"/>
+            <text x="20" y="34" text-anchor="middle"
+                  fill="#a7977f" font-family="'Hanken Grotesk', sans-serif"
+                  font-size="3.8" letter-spacing="1.2" font-weight="500">EST. 1975</text>
+          </svg>
+          <div class="footer__wordmark" aria-hidden="true">
+            <span class="footer__wordmark-hicks">Hicks</span>
+            <span class="footer__wordmark-bbq">Bar · B · Q</span>
+          </div>
+        </a>
+
+        <p class="footer__tagline">
+          "Good food. Good people.<br>Great memories."
+        </p>
+        <p class="footer__thank-you">Thank you for supporting local.</p>
+      </div>
+
+      <!-- Col 2: Hours -->
+      <div>
+        <p class="footer__col-label">Hours</p>
+        <div class="footer__hours">
+          <div class="footer__hours-row">
+            <span class="footer__hours-day">Wed – Fri</span>
+            <span class="footer__hours-time">11 am – 7 pm</span>
+          </div>
+          <div class="footer__hours-row">
+            <span class="footer__hours-day">Saturday</span>
+            <span class="footer__hours-time">11 am – 6 pm</span>
+          </div>
+          <div class="footer__hours-row">
+            <span class="footer__hours-day">Sun – Tue</span>
+            <span class="footer__hours-time footer__hours-closed">Closed</span>
+          </div>
+        </div>
+      </div>
+
+      <!-- Col 3: Find us -->
+      <div class="footer__find-us">
+        <p class="footer__col-label">Find Us</p>
+        <address class="footer__address" style="font-style: normal;">
+          4400 Highway 43 N<br>
+          Northport, AL 35473
+        </address>
+        <div class="footer__links">
+          <a href="tel:+12053393678" class="footer__link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+              <path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.06 9.81 19.79 19.79 0 01.07 1.18 2 2 0 012.06.01h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L6.09 7.91a16 16 0 006 6l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"></path>
+            </svg>
+            (205) 339-3678
+          </a>
+          <a href="https://facebook.com/HicksBarbecue" target="_blank"
+             rel="noopener noreferrer" class="footer__link">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+              <path d="M18 2h-3a5 5 0 00-5 5v3H7v4h3v8h4v-8h3l1-4h-4V7a1 1 0 011-1h3z"></path>
+            </svg>
+            Facebook
+          </a>
+          <a href="#preorder" class="footer__link"
+             onclick="event.preventDefault(); document.getElementById('open-preorder').click();">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none"
+                 stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                 stroke-linejoin="round" aria-hidden="true">
+              <rect x="3" y="3" width="18" height="18" rx="2"/>
+              <path d="M16 3v4M8 3v4M3 11h18"/>
+            </svg>
+            Start a Preorder
+          </a>
+        </div>
+      </div>
+
+    </div><!-- /footer__main -->
+
+    <!-- Bottom bar -->
+    <div class="footer__bar">
+      <div class="footer__bar-inner">
+        <span class="footer__bar-left">
+          © 2025 Hicks Bar-B-Q · Est. 1975 · Northport, Alabama
+        </span>
+        <span class="footer__mockup-note">
+          Sales mockup, not the live site. Remove this line before launch.
+        </span>
+      </div>
+    </div>
+
+  </footer>
+
+
+  <!-- ================================================================
+       SCRIPTS
+  ================================================================ -->
+  <script>
+    // ── Nav scroll behavior ──────────────────────────────────────────
+    (() => {
+      const nav = document.getElementById('nav');
+
+      // Use IntersectionObserver on a 1px sentinel pinned to the top
+      const sentinel = document.createElement('div');
+      sentinel.setAttribute('aria-hidden', 'true');
+      sentinel.style.cssText = 'position:absolute;top:0;left:0;width:1px;height:1px;pointer-events:none;';
+      document.body.prepend(sentinel);
+
+      const navObserver = new IntersectionObserver(
+        ([entry]) => nav.classList.toggle('scrolled', !entry.isIntersecting),
+        { threshold: 0 }
+      );
+      navObserver.observe(sentinel);
+    })();
+
+    // ── Menu tabs + item browse ─────────────────────────────────────
+    (() => {
+      const tabs   = document.querySelectorAll('.menu__tab');
+      const panels = document.querySelectorAll('.menu__panel');
+      if (!tabs.length) return;
+
+      function selectMenuItem(panel, listBtn) {
+        const detailId = listBtn.getAttribute('data-menu-detail');
+        if (!detailId) return;
+
+        panel.querySelectorAll('.menu__list-item').forEach(btn => {
+          const on = btn === listBtn;
+          btn.classList.toggle('is-active', on);
+          btn.setAttribute('aria-current', on ? 'true' : 'false');
+        });
+
+        panel.querySelectorAll('.menu__detail').forEach(card => {
+          const on = card.id === detailId;
+          card.classList.toggle('is-active', on);
+          card.hidden = !on;
+        });
+      }
+
+      function resetPanelSelection(panel) {
+        const first = panel.querySelector('.menu__list-item');
+        if (first) selectMenuItem(panel, first);
+      }
+
+      panels.forEach(panel => {
+        panel.querySelectorAll('.menu__list-item').forEach(btn => {
+          btn.addEventListener('click', () => selectMenuItem(panel, btn));
+        });
+        resetPanelSelection(panel);
+      });
+
+      function activateTab(tab) {
+        tabs.forEach(t => t.setAttribute('aria-selected', 'false'));
+        panels.forEach(p => p.classList.remove('active'));
+
+        tab.setAttribute('aria-selected', 'true');
+        const panel = document.getElementById(tab.getAttribute('aria-controls'));
+        if (panel) {
+          panel.classList.add('active');
+          resetPanelSelection(panel);
+          const scroll = panel.querySelector('.menu__list-scroll');
+          if (scroll) scroll.scrollTop = 0;
+          requestAnimationFrame(() => {
+            panel.querySelectorAll('.menu__list-col').forEach(col => {
+              col._updateMenuListMore?.();
+            });
+          });
+        }
+      }
+
+      const menuListMoreMq = window.matchMedia('(max-width: 768px)');
+      const menuListChevron = '<svg viewBox="0 0 12 8" aria-hidden="true"><path d="M1 1.5l5 5 5-5" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+
+      document.querySelectorAll('.menu__list-col').forEach(col => {
+        const scrollEl = col.querySelector('.menu__list-scroll');
+        if (!scrollEl) return;
+
+        const moreBtn = document.createElement('button');
+        moreBtn.type = 'button';
+        moreBtn.className = 'menu__list-more';
+        moreBtn.setAttribute('aria-label', 'Show more menu items');
+        moreBtn.hidden = true;
+        moreBtn.innerHTML = menuListChevron;
+        col.appendChild(moreBtn);
+
+        col._updateMenuListMore = function updateMenuListMore() {
+          const canScroll = scrollEl.scrollHeight > scrollEl.clientHeight + 2;
+          const atEnd = scrollEl.scrollTop + scrollEl.clientHeight >= scrollEl.scrollHeight - 4;
+          const show = menuListMoreMq.matches && canScroll && !atEnd;
+          moreBtn.hidden = !show;
+          col.classList.toggle('menu__list-col--more', show);
+        };
+
+        moreBtn.addEventListener('click', () => {
+          const item = scrollEl.querySelector('.menu__list-item');
+          const step = item ? item.offsetHeight * 2 : 72;
+          scrollEl.scrollBy({ top: step, behavior: 'smooth' });
+        });
+
+        scrollEl.addEventListener('scroll', col._updateMenuListMore, { passive: true });
+      });
+
+      menuListMoreMq.addEventListener('change', () => {
+        document.querySelectorAll('.menu__list-col').forEach(col => col._updateMenuListMore?.());
+      });
+      window.addEventListener('resize', () => {
+        document.querySelectorAll('.menu__list-col').forEach(col => col._updateMenuListMore?.());
+      });
+      requestAnimationFrame(() => {
+        document.querySelectorAll('.menu__list-col').forEach(col => col._updateMenuListMore?.());
+      });
+
+      tabs.forEach((tab, i) => {
+        tab.addEventListener('click', () => activateTab(tab));
+
+        tab.addEventListener('keydown', e => {
+          let next;
+          if (e.key === 'ArrowRight') next = tabs[i + 1] || tabs[0];
+          if (e.key === 'ArrowLeft')  next = tabs[i - 1] || tabs[tabs.length - 1];
+          if (e.key === 'Home') next = tabs[0];
+          if (e.key === 'End')  next = tabs[tabs.length - 1];
+          if (next) { next.focus(); activateTab(next); }
+        });
+      });
+    })();
+
+    // ── Scroll reveals ──────────────────────────────────────────────
+    (() => {
+      const revealEls = document.querySelectorAll(
+        '.story__photo-col, .story__text-col'
+      );
+      if (!revealEls.length) return;
+
+      const revealObserver = new IntersectionObserver(
+        (entries) => {
+          entries.forEach(entry => {
+            if (entry.isIntersecting) {
+              entry.target.classList.add('visible');
+              revealObserver.unobserve(entry.target);
+            }
+          });
+        },
+        { threshold: 0.12 }
+      );
+
+      revealEls.forEach(el => revealObserver.observe(el));
+    })();
+
+    // ── Mobile menu ──────────────────────────────────────────────────
+    (() => {
+      const hamburger   = document.querySelector('.nav__hamburger');
+      const mobileMenu  = document.getElementById('mobile-menu');
+      const mobileLinks = mobileMenu.querySelectorAll('a');
+
+      function openMenu() {
+        hamburger.setAttribute('aria-expanded', 'true');
+        hamburger.setAttribute('aria-label', 'Close navigation menu');
+        mobileMenu.classList.add('open');
+        mobileMenu.removeAttribute('aria-hidden');
+      }
+
+      function closeMenu() {
+        hamburger.setAttribute('aria-expanded', 'false');
+        hamburger.setAttribute('aria-label', 'Open navigation menu');
+        mobileMenu.classList.remove('open');
+        mobileMenu.setAttribute('aria-hidden', 'true');
+      }
+
+      hamburger.addEventListener('click', () => {
+        hamburger.getAttribute('aria-expanded') === 'true' ? closeMenu() : openMenu();
+      });
+
+      // Close on link tap
+      mobileLinks.forEach(link => link.addEventListener('click', closeMenu));
+
+      // Close on Escape
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && mobileMenu.classList.contains('open')) closeMenu();
+      });
+    })();
+
+    // ── Preorder modal ─────────────────────────────────────────────
+    (() => {
+      // ── Item catalog ──
+      const catalog = [
+        { id: 'pork',         name: 'Chopped Pork',   price: 15.50, unit: 'lb',     qty: 0 },
+        { id: 'ribs',         name: 'Slab of Ribs',   price: 29.00, unit: 'slab',   qty: 0 },
+        { id: 'chicken',      name: 'Smoked Chicken',  price: 13.00, unit: 'whole',  qty: 0 },
+        { id: 'potato-salad', name: 'Potato Salad',   price:  6.50, unit: 'pint',   qty: 0 },
+        { id: 'coleslaw',     name: 'Coleslaw',        price:  6.50, unit: 'pint',   qty: 0 },
+        { id: 'beans',        name: 'Baked Beans',    price:  6.50, unit: 'pint',   qty: 0 },
+        { id: 'sauce',        name: 'BBQ Sauce',       price:  4.00, unit: 'bottle', qty: 0 },
+      ];
+
+      let currentStep = 1;
+      const TOTAL_SLOTS = 12;
+      let slotsRemaining = 11;
+
+      function updateSlotsUI() {
+        document.querySelectorAll('[data-slots-count]').forEach(el => {
+          el.textContent = slotsRemaining;
+        });
+        const fill = document.getElementById('slots-bar-fill');
+        const progress = document.getElementById('slots-progress');
+        const pct = (slotsRemaining / TOTAL_SLOTS) * 100;
+        if (fill) fill.style.width = `${pct}%`;
+        if (progress) {
+          progress.setAttribute('aria-valuenow', slotsRemaining);
+          progress.setAttribute('aria-valuemax', TOTAL_SLOTS);
+        }
+      }
+
+      updateSlotsUI();
+
+      // ── Utilities ──
+      function getTotal() {
+        return catalog.reduce((sum, item) => sum + item.price * item.qty, 0);
+      }
+
+      function fmt(n) {
+        return '$' + n.toFixed(2);
+      }
+
+      function genOrderNum() {
+        const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+        let s = 'HBQ-';
+        for (let i = 0; i < 6; i++) s += chars[Math.floor(Math.random() * chars.length)];
+        return s;
+      }
+
+      // Return the next `count` open days (Wed=3 Thu=4 Fri=5 Sat=6)
+      function getNextOpenDays(count) {
+        const open = [3, 4, 5, 6];
+        const days = [];
+        const d = new Date();
+        d.setHours(0, 0, 0, 0);
+        d.setDate(d.getDate() + 1); // start tomorrow
+        while (days.length < count) {
+          if (open.includes(d.getDay())) days.push(new Date(d));
+          d.setDate(d.getDate() + 1);
+        }
+        return days;
+      }
+
+      function fmtDay(d) {
+        return d.toLocaleDateString('en-US', { weekday: 'long', month: 'short', day: 'numeric' });
+      }
+
+      // ── DOM refs ──
+      const overlay  = document.getElementById('preorder-modal');
+      const openBtn  = document.getElementById('open-preorder');
+      const closeBtn = document.getElementById('close-preorder');
+      const nextBtn  = document.getElementById('modal-next');
+      const backBtn  = document.getElementById('modal-back');
+      const progSteps = document.querySelectorAll('.modal__prog-step');
+
+      // ── Focus trap ──
+      const FOCUSABLE = [
+        'a[href]', 'button:not([disabled])', 'input:not([disabled])',
+        'select:not([disabled])', 'textarea:not([disabled])',
+        '[tabindex]:not([tabindex="-1"])',
+      ].join(',');
+
+      function trapFocus(e) {
+        if (!overlay.classList.contains('open')) return;
+        const focusable = Array.from(overlay.querySelectorAll(FOCUSABLE));
+        const first = focusable[0];
+        const last  = focusable[focusable.length - 1];
+        if (e.key !== 'Tab') return;
+        if (e.shiftKey) {
+          if (document.activeElement === first) { e.preventDefault(); last.focus(); }
+        } else {
+          if (document.activeElement === last)  { e.preventDefault(); first.focus(); }
+        }
+      }
+
+      document.addEventListener('keydown', trapFocus);
+
+      // ── Open / close ──
+      function openModal() {
+        overlay.classList.add('open');
+        overlay.removeAttribute('aria-hidden');
+        document.body.style.overflow = 'hidden';
+        goToStep(1);
+        populatePickupDay();
+        closeBtn.focus();
+      }
+
+      function closeModal() {
+        overlay.classList.remove('open');
+        overlay.setAttribute('aria-hidden', 'true');
+        document.body.style.overflow = '';
+        openBtn.focus();
+      }
+
+      function resetItems() {
+        catalog.forEach(item => { item.qty = 0; });
+        document.querySelectorAll('.stepper__count').forEach(el => { el.textContent = '0'; });
+        document.querySelectorAll('.stepper__btn[data-action="dec"]').forEach(btn => { btn.disabled = true; });
+        updateRunningTotal();
+        // Clear form fields
+        ['customer-name', 'customer-phone', 'card-number', 'card-expiry', 'card-cvc']
+          .forEach(id => { const el = document.getElementById(id); if (el) el.value = ''; });
+      }
+
+      openBtn.addEventListener('click', () => { resetItems(); openModal(); });
+      closeBtn.addEventListener('click', closeModal);
+
+      // Nav / hero "Start a Preorder" buttons → open modal directly
+      document.querySelectorAll('a[href="#preorder"].btn-ember').forEach(link => {
+        link.addEventListener('click', e => {
+          e.preventDefault();
+          resetItems();
+          openModal();
+        });
+      });
+
+      // Click outside modal to close
+      overlay.addEventListener('click', e => { if (e.target === overlay) closeModal(); });
+
+      // Escape key (modal takes priority; mobile menu handles its own)
+      document.addEventListener('keydown', e => {
+        if (e.key === 'Escape' && overlay.classList.contains('open')) closeModal();
+      });
+
+      // ── Step navigation ──
+      function goToStep(n) {
+        currentStep = n;
+
+        // Toggle panels
+        document.querySelectorAll('.modal__panel').forEach((p, i) => {
+          p.classList.toggle('active', i + 1 === n);
+        });
+
+        // Update progress indicators
+        progSteps.forEach((s, i) => {
+          s.classList.remove('active', 'done');
+          if (i + 1 < n) s.classList.add('done');
+          if (i + 1 === n) s.classList.add('active');
+        });
+
+        // Back button visibility
+        backBtn.style.display = (n > 1 && n < 4) ? 'block' : 'none';
+
+        // Next button label + validation
+        const labels = {
+          1: 'Next: Pickup Details',
+          2: 'Next: Payment',
+          3: 'Place Preorder',
+          4: 'Done',
+        };
+        nextBtn.textContent = labels[n] || 'Next';
+
+        validateStep(n);
+
+        if (n === 3) populatePaymentSummary();
+        if (n === 4) buildConfirmation();
+      }
+
+      function validateStep(n) {
+        let ok = false;
+        if (n === 1) {
+          ok = getTotal() > 0;
+        } else if (n === 2) {
+          const name  = (document.getElementById('customer-name').value  || '').trim();
+          const phone = (document.getElementById('customer-phone').value || '').trim();
+          ok = name.length >= 2 && phone.replace(/\D/g, '').length >= 7;
+        } else if (n === 3) {
+          const num    = (document.getElementById('card-number').value  || '').replace(/\s/g, '');
+          const expiry = (document.getElementById('card-expiry').value  || '').trim();
+          const cvc    = (document.getElementById('card-cvc').value     || '').trim();
+          ok = num.length >= 15 && expiry.length >= 4 && cvc.length >= 3;
+        } else if (n === 4) {
+          ok = true;
+        }
+        nextBtn.disabled = !ok;
+      }
+
+      nextBtn.addEventListener('click', () => {
+        if (currentStep < 4) {
+          goToStep(currentStep + 1);
+        } else {
+          closeModal();
+          resetItems();
+        }
+      });
+
+      backBtn.addEventListener('click', () => {
+        if (currentStep > 1) goToStep(currentStep - 1);
+      });
+
+      // ── Stepper wiring ──
+      function updateRunningTotal() {
+        document.getElementById('running-total').textContent = fmt(getTotal());
+        if (currentStep === 1) validateStep(1);
+      }
+
+      document.querySelectorAll('.item-row').forEach(row => {
+        const itemId = row.getAttribute('data-item');
+        const item   = catalog.find(i => i.id === itemId);
+        if (!item) return;
+
+        const countEl = row.querySelector('.stepper__count');
+        const decBtn  = row.querySelector('[data-action="dec"]');
+        const incBtn  = row.querySelector('[data-action="inc"]');
+
+        function refresh() {
+          countEl.textContent = item.qty;
+          decBtn.disabled = item.qty === 0;
+        }
+
+        incBtn.addEventListener('click', () => { item.qty++; refresh(); updateRunningTotal(); });
+        decBtn.addEventListener('click', () => { if (item.qty > 0) { item.qty--; refresh(); updateRunningTotal(); } });
+
+        refresh(); // init
+      });
+
+      // ── Step 2: live validation ──
+      ['customer-name', 'customer-phone'].forEach(id => {
+        document.getElementById(id).addEventListener('input', () => {
+          if (currentStep === 2) validateStep(2);
+        });
+      });
+
+      // ── Card input formatting ──
+      document.getElementById('card-number').addEventListener('input', function () {
+        const raw = this.value.replace(/\D/g, '').slice(0, 16);
+        this.value = raw.replace(/(.{4})/g, '$1 ').trim();
+        if (currentStep === 3) validateStep(3);
+      });
+
+      document.getElementById('card-expiry').addEventListener('input', function () {
+        let raw = this.value.replace(/\D/g, '').slice(0, 4);
+        if (raw.length >= 3) raw = raw.slice(0, 2) + ' / ' + raw.slice(2);
+        this.value = raw;
+        if (currentStep === 3) validateStep(3);
+      });
+
+      document.getElementById('card-cvc').addEventListener('input', function () {
+        this.value = this.value.replace(/\D/g, '').slice(0, 4);
+        if (currentStep === 3) validateStep(3);
+      });
+
+      // ── Pickup day/time selects ──
+      function populatePickupDay() {
+        const sel = document.getElementById('pickup-day');
+        sel.innerHTML = '';
+        getNextOpenDays(8).forEach(d => {
+          const opt = document.createElement('option');
+          opt.value = d.toISOString().split('T')[0];
+          opt.textContent = fmtDay(d);
+          if (d.getDay() === 6) opt.dataset.sat = '1'; // Saturday closes at 6pm
+          sel.appendChild(opt);
+        });
+        populatePickupTime();
+      }
+
+      function populatePickupTime() {
+        const sel     = document.getElementById('pickup-day');
+        const timeSel = document.getElementById('pickup-time');
+        const isSat   = sel.options[sel.selectedIndex] &&
+                        sel.options[sel.selectedIndex].dataset.sat === '1';
+        const slots = isSat
+          ? ['11:00 AM – 12:30 PM', '12:30 PM – 2:00 PM', '2:00 PM – 3:30 PM', '3:30 PM – 5:00 PM', '5:00 PM – 6:00 PM']
+          : ['11:00 AM – 12:30 PM', '12:30 PM – 2:00 PM', '2:00 PM – 3:30 PM', '3:30 PM – 5:00 PM', '5:00 PM – 7:00 PM'];
+        timeSel.innerHTML = slots.map(s => `<option value="${s}">${s}</option>`).join('');
+      }
+
+      document.getElementById('pickup-day').addEventListener('change', populatePickupTime);
+
+      // ── Payment summary ──
+      function populatePaymentSummary() {
+        const ul      = document.getElementById('payment-summary-items');
+        const ordered = catalog.filter(i => i.qty > 0);
+        ul.innerHTML  = ordered.map(i =>
+          `<li class="payment__summary-item">
+            <span>${i.name} × ${i.qty}</span>
+            <span>${fmt(i.price * i.qty)}</span>
+          </li>`
+        ).join('');
+        document.getElementById('payment-total-display').textContent = fmt(getTotal());
+        validateStep(3);
+      }
+
+      // ── Confirmation screen ──
+      function buildConfirmation() {
+        const dayEl   = document.getElementById('pickup-day');
+        const timeEl  = document.getElementById('pickup-time');
+        const dayText  = dayEl.options[dayEl.selectedIndex]   ? dayEl.options[dayEl.selectedIndex].textContent   : '-';
+        const timeText = timeEl.options[timeEl.selectedIndex] ? timeEl.options[timeEl.selectedIndex].textContent : '-';
+        const name     = (document.getElementById('customer-name').value || '').trim();
+
+        document.getElementById('confirm-order-num').textContent = genOrderNum();
+        document.getElementById('confirm-pickup').textContent    = `${dayText} · ${timeText}`;
+        document.getElementById('confirm-name').textContent      = name;
+        document.getElementById('confirm-total').textContent     = fmt(getTotal());
+
+        // Decrement slots counter (page + confirmation stay in sync)
+        slotsRemaining = Math.max(0, slotsRemaining - 1);
+        updateSlotsUI();
+
+        // All steps done
+        progSteps.forEach(s => { s.classList.remove('active'); s.classList.add('done'); });
+        progSteps[3].classList.remove('done');
+        progSteps[3].classList.add('active');
+
+        backBtn.style.display = 'none';
+        nextBtn.textContent   = 'Done';
+        nextBtn.disabled      = false;
+      }
+
+    })();
+  </script>
+
+</body>
+</html>
